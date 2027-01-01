@@ -338,6 +338,62 @@ button, input { font-family: inherit; }
 }
 .save-bar .save-dot { color: rgba(27, 100, 218, 0.45); font-weight: 700; }
 
+/* ---------- Quick jump (혜택 카드 바로 아래 바로가기) ---------- */
+.hero-side { min-width: 0; }
+.quick-jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+.quick-jump-link {
+  flex: 1 1 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-height: 44px;
+  padding: 10px;
+  border-radius: 999px;
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  color: #334155;
+  font-size: clamp(13px, 3.6vw, 14px);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  white-space: nowrap;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.12s ease;
+}
+.quick-jump-link svg {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  margin-top: 1px;
+  color: #94A3B8;
+  transition: transform 0.16s ease;
+}
+.quick-jump-link:hover { background: #F7F9FB; border-color: #CBD5E1; }
+.quick-jump-link:hover svg { transform: translateY(1px); }
+.quick-jump-link:active { transform: scale(0.98); }
+.quick-jump-link:focus-visible { outline: 3px solid rgba(49, 130, 246, 0.4); outline-offset: 2px; }
+@media (min-width: 720px) {
+  .quick-jump {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    max-width: 480px;
+    margin-top: 12px;
+  }
+  .quick-jump-link { padding: 11px 12px; gap: 4px; font-size: 14px; }
+  .quick-jump-link svg { width: 14px; height: 14px; }
+}
+
+/* ---------- Quick-jump target anchor offset ---------- */
+#guide, #prep { scroll-margin-top: 20px; }
+
 /* ---------- Sections ---------- */
 .section { margin-top: 26px; }
 
@@ -971,29 +1027,37 @@ html.viewer-open, html.viewer-open body { overflow: hidden; }
           </div>
         </div>
 
-        <!-- ============ 2-A. BENEFIT SUMMARY CARD ============ -->
-        <div class="compare-card" role="group" aria-label="2개월 혜택 요약">
-          <div class="compare-head">
-            <h2>혜택 한눈에 보기</h2>
-            <span class="compare-sub">383 기준 · VAT 포함</span>
-          </div>
-          <div class="compare-grid">
-            <div class="compare-col is-other">
-              <span class="col-name"><span class="mini-tag is-muted">기본</span>정상 2개월</span>
-              <span class="col-spec"><span class="nowrap">10.3GB + 3Mbps</span></span>
-              <p class="col-calc">38,300 × 2개월</p>
-              <p class="col-total">76,600<small>원</small></p>
+        <div class="hero-side">
+          <!-- ============ 2-A. BENEFIT SUMMARY CARD ============ -->
+          <div class="compare-card" role="group" aria-label="2개월 혜택 요약">
+            <div class="compare-head">
+              <h2>혜택 한눈에 보기</h2>
+              <span class="compare-sub">383 기준 · VAT 포함</span>
             </div>
-            <div class="compare-col is-ours">
-              <span class="col-name"><span class="mini-tag">혜택</span>지금 신청 시</span>
-              <span class="col-spec">마이LTE선불로켓 · <span class="nowrap">10.3GB + 3Mbps</span></span>
-              <p class="col-calc">유심 0 + 1+1개월</p>
-              <p class="col-total">38,300<small>원</small></p>
+            <div class="compare-grid">
+              <div class="compare-col is-other">
+                <span class="col-name"><span class="mini-tag is-muted">기본</span>정상 2개월</span>
+                <span class="col-spec"><span class="nowrap">10.3GB + 3Mbps</span></span>
+                <p class="col-calc">38,300 × 2개월</p>
+                <p class="col-total">76,600<small>원</small></p>
+              </div>
+              <div class="compare-col is-ours">
+                <span class="col-name"><span class="mini-tag">혜택</span>지금 신청 시</span>
+                <span class="col-spec">마이LTE선불로켓 · <span class="nowrap">10.3GB + 3Mbps</span></span>
+                <p class="col-calc">유심 0 + 1+1개월</p>
+                <p class="col-total">38,300<small>원</small></p>
+              </div>
+            </div>
+            <div class="save-bar">
+              <span>유심·배송비 0원</span><span class="save-dot" aria-hidden="true">·</span><span>월 19,150원 꼴</span>
             </div>
           </div>
-          <div class="save-bar">
-            <span>유심·배송비 0원</span><span class="save-dot" aria-hidden="true">·</span><span>월 19,150원 꼴</span>
-          </div>
+
+          <!-- ============ 2-A-2. QUICK JUMP LINKS ============ -->
+          <nav class="quick-jump" aria-label="바로가기">
+            <a class="quick-jump-link" href="#guide"><span>개통하는 방법</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6.2 8 10.2 12 6.2"/></svg></a>
+            <a class="quick-jump-link" href="#prep"><span>신청 전 준비물 확인하기</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6.2 8 10.2 12 6.2"/></svg></a>
+          </nav>
         </div>
 
       </div>
