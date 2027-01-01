@@ -168,7 +168,7 @@
      "name": "기존 번호를 그대로 사용할 수 있나요?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "네. 신청서 2단계 가입유형에서 '번호이동'을 선택하면 기존 번호를 그대로 사용할 수 있어요. 번호이동을 선택하면 변경 전 통신사(SKT·KT·LGT·알뜰폰)를 고르게 되고, 일요일은 번호이동 개통이 불가해요."
+      "text": "네. 신청서 2단계 가입유형에서 '번호이동'을 선택하면 기존 번호를 그대로 사용할 수 있어요. 단, 현재 미납된 번호는 번호이동을 할 수 없어요. 번호이동을 선택하면 변경 전 통신사(SKT·KT·LGT·알뜰폰)를 고르게 되고, 일요일은 번호이동 개통이 불가해요."
      }
     },
     {
@@ -176,7 +176,7 @@
      "name": "휴대폰이 정지된 상태에서도 신청할 수 있나요?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "정지 상태(일시정지·분실정지·미납정지 등)에 따라 개통 가능 여부가 달라질 수 있어요. 신청서에는 휴대폰 모델명과 일련번호(IMEI)를 입력하는 단계가 마련돼 있고, 토스모바일 LG 망은 외산폰 개통·인식이 불가해요. 현재 휴대폰 상태는 신청 전 토스모바일 공식 안내 기준으로 확인해 주세요."
+      "text": "네, 휴대폰이 정지된 상태(일시정지·분실정지·미납정지 등)에서도 모두 신청할 수 있어요. 신청서에는 휴대폰 모델명과 일련번호(IMEI)를 입력하는 단계가 마련돼 있고, 토스모바일 LG 망은 외산폰 개통·인식이 불가해요."
      }
     },
     {
@@ -184,7 +184,7 @@
      "name": "편의점 유심은 어떤 제품을 구매해야 하나요?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "이 페이지에서 연결되는 토스모바일 공식 신청서(?lid=409)는 유심을 택배로 배송받는 방식이에요. 신청서에 배송지 주소를 입력하며, 유심 보유 여부를 고르는 항목은 없어서 편의점 유심을 따로 구매하지 않아도 돼요. 이미 편의점 유심을 구매했다면 제품에 따른 호환 여부가 다를 수 있으니 신청 전 토스모바일 공식 안내 기준 확인이 필요해요(USIM은 모뎀·라우터·태블릿 등에 호환 불가, eSIM 개통 불가)."
+      "text": "LG U+ 망이라 편의점에서 파는 LG 원칩 유심(8,800원)이면 모두 가능해요. 이미 보유한 유심이 있거나 급하게 바로 개통이 필요한 분은 LG 원칩 유심을 구매해 신청 후 문의하기로 알려 주시면 바로 진행할 수 있어요. 급하지 않다면 공식 신청서(?lid=409)에서 무료 택배(유심비 0원)로 받아 보실 수 있으니 따로 사지 않으셔도 돼요. (USIM은 모뎀·라우터·태블릿 등에 호환 불가, eSIM 개통 불가)."
      }
     },
     {
@@ -1596,6 +1596,131 @@ html.viewer-open, html.viewer-open body { overflow: hidden; }
   .offer-name { font-size: 22px; }
   .offer-price strong { font-size: 38px; }
 }
+
+/* ---------- 간편 문의 버튼 (신청하기 아래 보조 · outline/ghost) ---------- */
+.btn-inquiry {
+  min-height: 46px;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink-2);
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(17, 24, 39, 0.03);
+  gap: 7px;
+  white-space: normal;
+}
+.btn-inquiry:hover { background: #F7F9FB; border-color: #D5DBE1; }
+.btn-inquiry .inq-ico { flex: 0 0 auto; width: 17px; height: 17px; color: var(--ink-3); }
+.btn-inquiry .inq-strong { font-weight: 700; color: var(--ink); }
+.btn-inquiry .inq-sep { color: var(--ink-4); font-weight: 500; }
+.btn-inquiry .inq-sub { color: var(--ink-3); font-weight: 500; font-size: 13px; min-width: 0; }
+
+/* ---------- 간편 문의 모달 ---------- */
+html.inq-open, html.inq-open body { overflow: hidden; }
+.inquiry-modal[hidden] { display: none; }
+.inquiry-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(15, 23, 42, 0.55);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  overscroll-behavior: contain;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.inquiry-card {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  margin: auto;
+  padding: 24px 20px 20px;
+  border-radius: 24px;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+  animation: inquiry-pop 0.16s ease-out;
+}
+@keyframes inquiry-pop {
+  from { opacity: 0; transform: translateY(8px) scale(0.985); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .inquiry-card { animation: none; } }
+.inquiry-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #F2F4F6;
+  color: var(--ink-2);
+  font-family: inherit;
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 1;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.inquiry-close:hover { background: #E5E8EB; }
+.inquiry-close:focus-visible { outline: 3px solid rgba(49, 130, 246, 0.4); outline-offset: 2px; }
+.inquiry-view[hidden], .inquiry-success[hidden] { display: none; }
+.inquiry-head { padding-right: 40px; }
+.inquiry-title { margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.3; }
+.inquiry-sub { margin: 6px 0 0; font-size: 13px; font-weight: 500; line-height: 1.5; color: var(--ink-3); }
+.inquiry-form { margin-top: 18px; display: grid; gap: 13px; }
+.inq-field { display: grid; gap: 6px; }
+.inq-label { font-size: 13.5px; font-weight: 700; letter-spacing: -0.02em; color: var(--ink-2); }
+.inq-input, .inq-textarea {
+  display: block;
+  width: 100%;
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  background: #F7F9FB;
+  padding: 12px 14px;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+  transition: border-color 0.14s ease, background-color 0.14s ease, box-shadow 0.14s ease;
+}
+.inq-input { min-height: 48px; }
+.inq-textarea { min-height: 108px; resize: vertical; }
+.inq-input::placeholder, .inq-textarea::placeholder { color: var(--ink-4); font-weight: 400; }
+.inq-input:focus, .inq-textarea:focus {
+  outline: none;
+  border-color: var(--blue);
+  background: #FFFFFF;
+  box-shadow: 0 0 0 3px rgba(49, 130, 246, 0.12);
+}
+.inq-hp { position: absolute !important; left: -9999px !important; top: auto; width: 1px; height: 1px; overflow: hidden; opacity: 0; pointer-events: none; }
+.inq-consent { margin: 0; padding: 0 2px; font-size: 12px; font-weight: 500; line-height: 1.55; color: var(--ink-3); }
+.inq-error { margin: 0; padding: 10px 12px; border-radius: 12px; background: #FFF0F1; color: #C42B38; font-size: 13px; font-weight: 600; line-height: 1.5; }
+.inq-error[hidden] { display: none; }
+.inq-submit { min-height: 54px; }
+.inq-submit:disabled { opacity: 0.62; cursor: default; box-shadow: none; }
+.inquiry-success { display: grid; justify-items: center; gap: 8px; padding: 26px 4px 4px; text-align: center; }
+.inquiry-check { display: inline-flex; align-items: center; justify-content: center; width: 58px; height: 58px; border-radius: 50%; background: var(--blue-soft); color: var(--blue); }
+.inquiry-check svg { width: 28px; height: 28px; }
+.inquiry-success-text { margin: 6px 0 0; font-size: 16px; font-weight: 600; line-height: 1.55; letter-spacing: -0.02em; color: var(--ink-2); }
+.inquiry-success-text strong { font-weight: 800; color: var(--ink); }
+.inq-done { margin-top: 14px; min-height: 50px; background: var(--blue-soft); color: var(--blue-strong); font-size: 16px; box-shadow: none; }
+.inq-done:hover { background: #DCEBFF; }
+@media (min-width: 700px) {
+  .inquiry-card { padding: 28px 26px 24px; }
+}
 </style>
 </head>
 <body>
@@ -1622,6 +1747,12 @@ html.viewer-open, html.viewer-open body { overflow: hidden; }
             <a class="btn btn-primary" id="cta-direct"
                href="https://online.tossmobile.co.kr/form/lgt/?lid=409"
                target="_blank" rel="noopener">신청하기</a>
+            <button type="button" class="btn btn-inquiry" id="inquiry-open" aria-haspopup="dialog" aria-controls="inquiry-modal">
+              <svg class="inq-ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.2 4.6h11.6a1.4 1.4 0 0 1 1.4 1.4v6.4a1.4 1.4 0 0 1-1.4 1.4H9.6l-3.4 2.6v-2.6H4.2a1.4 1.4 0 0 1-1.4-1.4V6a1.4 1.4 0 0 1 1.4-1.4Z"/></svg>
+              <span class="inq-strong">문의하기</span>
+              <span class="inq-sep" aria-hidden="true">·</span>
+              <span class="inq-sub">매일 10:00~20:00 순차 답변</span>
+            </button>
             <p class="cta-note">토스모바일 LG 선불 · 신청서 접수되면 확인 후 바로 연락드려요</p>
           </div>
         </div>
@@ -2099,15 +2230,15 @@ html.viewer-open, html.viewer-open body { overflow: hidden; }
           </details>
           <details class="faq-item">
             <summary><span class="faq-q">기존 번호를 그대로 사용할 수 있나요?</span><svg class="faq-chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6.2 8 10.2 12 6.2"/></svg></summary>
-            <div class="faq-a"><p>네. 신청서 2단계 가입유형에서 &#x27;번호이동&#x27;을 선택하면 기존 번호를 그대로 사용할 수 있어요. 번호이동을 선택하면 변경 전 통신사(SKT·KT·LGT·알뜰폰)를 고르게 되고, 일요일은 번호이동 개통이 불가해요.</p></div>
+            <div class="faq-a"><p>네. 신청서 2단계 가입유형에서 &#x27;번호이동&#x27;을 선택하면 기존 번호를 그대로 사용할 수 있어요. 단, 현재 미납된 번호는 번호이동을 할 수 없어요. 번호이동을 선택하면 변경 전 통신사(SKT·KT·LGT·알뜰폰)를 고르게 되고, 일요일은 번호이동 개통이 불가해요.</p></div>
           </details>
           <details class="faq-item">
             <summary><span class="faq-q">휴대폰이 정지된 상태에서도 신청할 수 있나요?</span><svg class="faq-chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6.2 8 10.2 12 6.2"/></svg></summary>
-            <div class="faq-a"><p>정지 상태(일시정지·분실정지·미납정지 등)에 따라 개통 가능 여부가 달라질 수 있어요. 신청서에는 휴대폰 모델명과 일련번호(IMEI)를 입력하는 단계가 마련돼 있고, 토스모바일 LG 망은 외산폰 개통·인식이 불가해요. 현재 휴대폰 상태는 신청 전 토스모바일 공식 안내 기준으로 확인해 주세요.</p></div>
+            <div class="faq-a"><p>네, 휴대폰이 정지된 상태(일시정지·분실정지·미납정지 등)에서도 모두 신청할 수 있어요. 신청서에는 휴대폰 모델명과 일련번호(IMEI)를 입력하는 단계가 마련돼 있고, 토스모바일 LG 망은 외산폰 개통·인식이 불가해요.</p></div>
           </details>
           <details class="faq-item">
             <summary><span class="faq-q">편의점 유심은 어떤 제품을 구매해야 하나요?</span><svg class="faq-chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6.2 8 10.2 12 6.2"/></svg></summary>
-            <div class="faq-a"><p>이 페이지에서 연결되는 토스모바일 공식 신청서(?lid=409)는 유심을 택배로 배송받는 방식이에요. 신청서에 배송지 주소를 입력하며, 유심 보유 여부를 고르는 항목은 없어서 편의점 유심을 따로 구매하지 않아도 돼요. 이미 편의점 유심을 구매했다면 제품에 따른 호환 여부가 다를 수 있으니 신청 전 토스모바일 공식 안내 기준 확인이 필요해요(USIM은 모뎀·라우터·태블릿 등에 호환 불가, eSIM 개통 불가).</p></div>
+            <div class="faq-a"><p>LG U+ 망이라 편의점에서 파는 LG 원칩 유심(8,800원)이면 모두 가능해요. 이미 보유한 유심이 있거나 급하게 바로 개통이 필요한 분은 LG 원칩 유심을 구매해 신청 후 문의하기로 알려 주시면 바로 진행할 수 있어요. 급하지 않다면 공식 신청서(?lid=409)에서 무료 택배(유심비 0원)로 받아 보실 수 있으니 따로 사지 않으셔도 돼요. (USIM은 모뎀·라우터·태블릿 등에 호환 불가, eSIM 개통 불가).</p></div>
           </details>
           <details class="faq-item">
             <summary><span class="faq-q">본인인증 수단이 없으면 어떻게 하나요?</span><svg class="faq-chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6.2 8 10.2 12 6.2"/></svg></summary>
@@ -2165,7 +2296,7 @@ html.viewer-open, html.viewer-open body { overflow: hidden; }
           <article class="trust-tile">
             <span class="trust-tag">공식 신청서</span>
             <h3>안전한 공식 본인인증·신청서</h3>
-            <p>개인정보는 이 페이지가 아닌 토스모바일 공식 신청서(online.tossmobile.co.kr · ?lid=409)에서만 입력해요. 본인인증은 KG이니시스 KSSA 간편인증 8종(토스·KB국민·삼성패스·네이버·PASS·PAYCO·신한·카카오톡)을 본인 명의 인증서로만 사용하며, 내국인 비대면 개통 시 신분증 촬영·얼굴(안면)인증이 진행돼요.</p>
+            <p>개통 신청 정보(신분증·인증정보 등)는 이 페이지가 아닌 토스모바일 공식 신청서(online.tossmobile.co.kr · ?lid=409)에서만 입력해요. 간편 문의에 입력한 이름·연락처·내용은 담당 메일로만 전달돼요. 본인인증은 KG이니시스 KSSA 간편인증 8종(토스·KB국민·삼성패스·네이버·PASS·PAYCO·신한·카카오톡)을 본인 명의 인증서로만 사용하며, 내국인 비대면 개통 시 신분증 촬영·얼굴(안면)인증이 진행돼요.</p>
           </article>
 
           <article class="trust-tile">
@@ -2177,8 +2308,9 @@ html.viewer-open, html.viewer-open body { overflow: hidden; }
 
           <article class="trust-tile">
             <span class="trust-tag">개인정보</span>
-            <h3>이 페이지는 개인정보를 수집하지 않아요</h3>
-            <p>입력 폼 없음 · 이름/전화번호/인증정보 수집·저장 안 함. 익명 방문·유입 경로·버튼 클릭 통계 집계에 Google 애널리틱스(GA4)만 사용해요.</p>
+            <h3>간편 문의 정보는 담당 메일로만 전달돼요</h3>
+            <p>개통 신청 정보는 토스모바일 공식 신청서에서만 받아요. 간편 문의에 입력한 이름·연락처·내용만 담당 메일(cc151012@gmail.com)로 전달되며 별도 저장·마케팅에 사용하지 않아요. 익명 방문·유입 경로·버튼 클릭 통계 집계에 Google 애널리틱스(GA4)만 사용해요.</p>
+            <p class="trust-mini">간편 문의 전달은 폼 전달 서비스 Web3Forms를 거치며, 전달 기록은 Web3Forms에서 30일만 보관돼요.</p>
           </article>
 
           <article class="trust-tile">
@@ -2200,7 +2332,7 @@ html.viewer-open, html.viewer-open body { overflow: hidden; }
       <li>6개월 선납 175,000원은 383 마이LTE선불로켓 6개월분 일시납 · 정상 229,800원(월 38,300원×6) 대비 54,800원 절약</li>
       <li>그 외 정액형 6종은 1개월 기본료 기준 (1+1 혜택 없음) · 모든 금액 VAT 포함</li>
       <li>타 통신사 연체 있어도 가능</li>
-      <li>이 페이지는 입력 폼이 없고 이름·전화번호·인증정보를 수집·저장하지 않으며, 익명 방문·유입 경로·버튼 클릭 통계 집계에만 Google 애널리틱스(GA4)를 사용합니다. 실제 신청·본인인증은 토스모바일 공식 신청서에서 진행됩니다.</li>
+      <li>개통 신청 정보는 토스모바일 공식 신청서에서만 받아요. 간편 문의에 입력한 이름·연락처·내용만 담당 메일(cc151012@gmail.com)로 전달되며 별도 저장·마케팅에 사용하지 않아요. (전달은 폼 전달 서비스 Web3Forms를 거치며, 전달 기록은 Web3Forms에서 30일만 보관돼요.) 익명 방문·유입 경로·버튼 클릭 통계 집계에만 Google 애널리틱스(GA4)를 사용합니다. 실제 신청·본인인증은 토스모바일 공식 신청서에서 진행됩니다.</li>
       <li>운영: 월드폰 (에이치(H)무역) · 대표자 추성한 · 사업자등록번호 154-19-00920 · 통신판매업 신고번호 2023-대구달성-0990 · 사전승낙 판매점 번호 PRE0000178526 · 대구광역시 달성군 논공읍 논공중앙로28길 17 · 매일 10:00–20:00</li>
     </ul>
   </footer>
@@ -2215,6 +2347,49 @@ html.viewer-open, html.viewer-open body { overflow: hidden; }
   </div>
   <button type="button" class="guide-viewer-close" id="guide-viewer-close" aria-label="확대 화면 닫기">×</button>
   <p class="guide-viewer-hint">사진을 누르면 확대 · 바깥을 누르거나 × 로 닫기</p>
+</div>
+
+<!-- ============ 8. 간편 문의 모달 (v8 후속 · Web3Forms AJAX -> 담당 메일) ============ -->
+<div class="inquiry-modal" id="inquiry-modal" hidden role="dialog" aria-modal="true" aria-labelledby="inquiry-title" aria-describedby="inquiry-sub">
+  <div class="inquiry-card">
+    <button type="button" class="inquiry-close" id="inquiry-close" aria-label="문의 창 닫기">×</button>
+
+    <div class="inquiry-view" id="inquiry-view">
+      <div class="inquiry-head">
+        <h2 class="inquiry-title" id="inquiry-title">간편 문의하기</h2>
+        <p class="inquiry-sub" id="inquiry-sub">궁금한 점만 남겨 주시면 매일 10:00~20:00 순차 답변드려요.</p>
+      </div>
+      <form class="inquiry-form" id="inquiry-form" autocomplete="off">
+        <input type="hidden" name="유입채널" id="inq-channel" value="">
+        <input type="hidden" name="첫유입채널" id="inq-first-channel" value="">
+        <div class="inq-field">
+          <label class="inq-label" for="inq-name">이름 (또는 닉네임)</label>
+          <input class="inq-input" type="text" id="inq-name" name="이름" required maxlength="40" autocomplete="name" placeholder="예: 홍길동" enterkeyhint="next">
+        </div>
+        <div class="inq-field">
+          <label class="inq-label" for="inq-contact">답변 받을 연락처</label>
+          <input class="inq-input" type="text" id="inq-contact" name="연락처" required maxlength="80" autocomplete="off" inputmode="text" placeholder="휴대폰 번호 또는 카카오톡 ID" enterkeyhint="next">
+        </div>
+        <div class="inq-field">
+          <label class="inq-label" for="inq-message">문의 내용</label>
+          <textarea class="inq-textarea" id="inq-message" name="문의내용" required maxlength="2000" rows="4" placeholder="궁금한 점이나 요금제를 편하게 적어 주세요"></textarea>
+        </div>
+        <div class="inq-hp" aria-hidden="true">
+          <label for="inq-honey">웹사이트</label>
+          <input type="text" id="inq-honey" name="botcheck" tabindex="-1" autocomplete="off">
+        </div>
+        <p class="inq-consent">입력하신 정보는 답변 전달에만 쓰며 별도 저장·마케팅에 사용하지 않아요.</p>
+        <p class="inq-error" id="inq-error" role="alert" hidden></p>
+        <button type="submit" class="btn btn-primary inq-submit" id="inquiry-submit">문의 보내기</button>
+      </form>
+    </div>
+
+    <div class="inquiry-success" id="inquiry-success" hidden>
+      <span class="inquiry-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12.5 10 17.5 19 7.5"/></svg></span>
+      <p class="inquiry-success-text" id="inquiry-success-text"><strong>접수됐어요!</strong> 매일 10:00~20:00 순차 답변드려요.</p>
+      <button type="button" class="btn inq-done" id="inquiry-done">닫기</button>
+    </div>
+  </div>
 </div>
 
 <script>
@@ -2282,18 +2457,18 @@ window.PREPAID_GA_ID = 'G-JQHS7HHMH6';
 </script>
 <script id="pa-analytics">
 /* ============================================================
-   v8 마케팅 유입·성과 측정 (privacy-safe · 개인정보 전송 없음)
+   v8 마케팅 유입·성과 측정 (privacy-safe · 이름·연락처·문의 내용 GA4 전송 없음)
    ------------------------------------------------------------
    · 유입 채널 10종 분류
      naver_blog / naver_search / google_search / naver_kin / naver_cafe /
      youtube / instagram / daangn / paid_ad / direct_other
    · 이벤트: page_view, plan_card_view, plan_card_click, apply_cta_click,
-              quick_jump_click, faq_toggle, guide_view_open
+              quick_jump_click, faq_toggle, guide_view_open, inquiry_open, inquiry_submit
    · GA4 Measurement ID: G-JQHS7HHMH6 (window.PREPAID_GA_ID) — gtag.js 로드 ·
-     비식별 이벤트(page_view 등)만 전송해요. 이름·전화번호·인증정보는 전송하지 않아요.
-   · 이 페이지는 입력 폼이 없고, 이름·전화번호·생년월일·인증정보 등
-     개인정보를 읽거나 전송하지 않아요. 유입 경로·상품 ID·클릭 같은
-     비식별 이벤트만 집계해요.
+     비식별 이벤트(page_view 등)만 전송해요. 이름·전화번호·문의 내용은 전송하지 않아요.
+   · 간편 문의에 입력한 이름·연락처·문의 내용은 담당 메일(cc151012@gmail.com)로만
+     전달되고(폼 전달 서비스 Web3Forms), GA4에는 유입 채널·이벤트 이름 같은
+     비식별 값만 집계해요(inquiry_submit에는 채널만 포함).
    ============================================================ */
 (function () {
   'use strict';
@@ -2486,6 +2661,189 @@ window.PREPAID_GA_ID = 'G-JQHS7HHMH6';
     el.addEventListener('toggle', function () {
       var q = el.querySelector('.faq-q');
       track('faq_toggle', { faq_index: idx + 1, action: el.open ? 'open' : 'close', question: q ? q.textContent.trim() : '' });
+    });
+  });
+})();
+</script>
+
+<!-- ============ 8. 간편 문의 모달 동작 (v8 후속 · Web3Forms AJAX -> 담당 메일) ============ -->
+<script id="pa-inquiry">
+/* ------------------------------------------------------------
+   간편 문의 (이름·연락처·문의 내용 -> 담당 메일 cc151012@gmail.com)
+   · 전송: Web3Forms https://api.web3forms.com/submit (공개 access_key — 비밀 아님)
+   · 제목: [선불폰 문의] 토스모바일 선불 가입 페이지 문의
+   · GA4: inquiry_open / inquiry_submit (채널만 — 이름·연락처·문의 내용 전송 안 함)
+   ------------------------------------------------------------ */
+(function () {
+  'use strict';
+
+  var WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit';
+  var WEB3FORMS_ACCESS_KEY = '7a498eb5-cc08-4ef4-ac77-b45b029ba88b';
+  var INQUIRY_SUBJECT = '[선불폰 문의] 토스모바일 선불 가입 페이지 문의';
+  var INQUIRY_FROM = 'prepaid-kr 간편 문의';
+
+  var modal = document.getElementById('inquiry-modal');
+  if (!modal) return;
+  var openBtn = document.getElementById('inquiry-open');
+  var closeBtn = document.getElementById('inquiry-close');
+  var doneBtn = document.getElementById('inquiry-done');
+  var form = document.getElementById('inquiry-form');
+  var view = document.getElementById('inquiry-view');
+  var success = document.getElementById('inquiry-success');
+  var errBox = document.getElementById('inq-error');
+  var submitBtn = document.getElementById('inquiry-submit');
+  var nameEl = document.getElementById('inq-name');
+  var contactEl = document.getElementById('inq-contact');
+  var msgEl = document.getElementById('inq-message');
+  var honeyEl = document.getElementById('inq-honey');
+  var channelEl = document.getElementById('inq-channel');
+  var firstChannelEl = document.getElementById('inq-first-channel');
+  var lastFocus = null;
+  var sending = false;
+  var sent = false;
+
+  function track(eventName, params) {
+    try {
+      if (window.PrepaidAnalytics && typeof window.PrepaidAnalytics.track === 'function') {
+        window.PrepaidAnalytics.track(eventName, params);
+      }
+    } catch (e) {}
+  }
+  function currentChannel() {
+    try { return (window.PrepaidAnalytics && window.PrepaidAnalytics.getChannel()) || 'direct_other'; } catch (e) { return 'direct_other'; }
+  }
+  function currentFirstChannel() {
+    try { return (window.PrepaidAnalytics && window.PrepaidAnalytics.getFirstChannel()) || currentChannel(); } catch (e) { return currentChannel(); }
+  }
+  function syncChannelFields() {
+    if (channelEl) channelEl.value = currentChannel();
+    if (firstChannelEl) firstChannelEl.value = currentFirstChannel();
+  }
+  function setError(message) {
+    if (!errBox) return;
+    if (message) { errBox.textContent = message; errBox.hidden = false; }
+    else { errBox.textContent = ''; errBox.hidden = true; }
+  }
+  function resetSubmitBtn() {
+    sending = false;
+    if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = '문의 보내기'; }
+  }
+  function showFormView() {
+    if (success) success.hidden = true;
+    if (view) view.hidden = false;
+  }
+  function showSuccessView() {
+    if (view) view.hidden = true;
+    if (success) success.hidden = false;
+    sent = true;
+    setError('');
+    try { if (doneBtn && typeof doneBtn.focus === 'function') doneBtn.focus(); } catch (e) {}
+  }
+
+  function openModal() {
+    lastFocus = document.activeElement;
+    if (sent) {
+      try { form.reset(); } catch (e) {}
+      sent = false;
+      resetSubmitBtn();
+    }
+    setError('');
+    syncChannelFields();
+    showFormView();
+    modal.hidden = false;
+    document.documentElement.classList.add('inq-open');
+    /* GA4: 문의 모달 열림 (비식별 — 위치만) */
+    track('inquiry_open', { placement: 'hero' });
+    window.setTimeout(function () { try { nameEl.focus(); } catch (e) {} }, 40);
+  }
+
+  function closeModal() {
+    modal.hidden = true;
+    document.documentElement.classList.remove('inq-open');
+    if (lastFocus && typeof lastFocus.focus === 'function') {
+      try { lastFocus.focus(); } catch (e) {}
+    }
+  }
+
+  if (openBtn) openBtn.addEventListener('click', openModal);
+  if (closeBtn) closeBtn.addEventListener('click', closeModal);
+  if (doneBtn) doneBtn.addEventListener('click', closeModal);
+  modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
+
+  /* ESC 닫기 + Tab 포커스 가두기 */
+  modal.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' || e.key === 'Esc') { e.preventDefault(); closeModal(); return; }
+    if (e.key !== 'Tab') return;
+    var items = Array.prototype.slice.call(modal.querySelectorAll('button, textarea, input:not([type="hidden"])'))
+      .filter(function (el) { return !el.disabled && el.tabIndex !== -1 && el.getClientRects().length > 0; });
+    if (!items.length) return;
+    var first = items[0], last = items[items.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (sending) return;
+    setError('');
+
+    var name = (nameEl.value || '').trim();
+    var contact = (contactEl.value || '').trim();
+    var message = (msgEl.value || '').trim();
+    if (!name) { setError('이름(또는 닉네임)을 적어 주세요.'); try { nameEl.focus(); } catch (err) {} return; }
+    if (!contact) { setError('답변 받을 연락처를 적어 주세요.'); try { contactEl.focus(); } catch (err) {} return; }
+    if (!message) { setError('문의 내용을 적어 주세요.'); try { msgEl.focus(); } catch (err) {} return; }
+
+    /* 허니팟에 값이 채워졌으면 봇으로 보고 전송하지 않음 */
+    if (honeyEl && honeyEl.value) { showSuccessView(); return; }
+
+    var channel = currentChannel();
+    var payload = {
+      access_key: WEB3FORMS_ACCESS_KEY,
+      subject: INQUIRY_SUBJECT,
+      from_name: INQUIRY_FROM,
+      '이름': name,
+      '연락처': contact,
+      '문의내용': message,
+      '유입채널': channel,
+      '첫유입채널': currentFirstChannel(),
+      botcheck: ''
+    };
+
+    sending = true;
+    submitBtn.disabled = true;
+    submitBtn.textContent = '보내는 중…';
+
+    var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+    var timer = ctrl ? window.setTimeout(function () { try { ctrl.abort(); } catch (err) {} }, 15000) : null;
+
+    fetch(WEB3FORMS_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(payload),
+      signal: ctrl ? ctrl.signal : undefined
+    }).then(function (res) {
+      return res.text().then(function (text) {
+        var data = null;
+        try { data = JSON.parse(text); } catch (err) {}
+        return { ok: res.ok, status: res.status, data: data };
+      });
+    }).then(function (r) {
+      var ok = r.ok && r.data && (r.data.success === true || r.data.success === 'true');
+      if (ok) {
+        /* GA4: 문의 전송 완료 (채널만 — 이름·연락처·문의 내용은 전송하지 않음) */
+        track('inquiry_submit');
+        resetSubmitBtn();
+        showSuccessView();
+      } else {
+        resetSubmitBtn();
+        setError('메일 전송에 실패했어요. 잠시 후 [문의 보내기]를 다시 눌러 주세요.');
+      }
+    }).catch(function () {
+      resetSubmitBtn();
+      setError('메일 전송에 실패했어요. 인터넷 연결을 확인한 뒤 다시 눌러 주세요.');
+    }).then(function () {
+      if (timer) window.clearTimeout(timer);
     });
   });
 })();
