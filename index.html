@@ -596,15 +596,13 @@ button, input { font-family: inherit; }
   vertical-align: baseline;
 }
 
-/* ---------- Real-screen guide gallery ---------- */
-.guide-card { padding-bottom: 14px; }
+/* ---------- Real-screen guide gallery (full-width vertical stack) ---------- */
+.guide-card { padding-bottom: 18px; }
 .guide-head {
   display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 4px 10px;
-  margin-bottom: 12px;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 16px;
 }
 .guide-head h2 {
   margin: 0;
@@ -613,34 +611,28 @@ button, input { font-family: inherit; }
   letter-spacing: -0.03em;
   color: var(--ink);
 }
-.guide-head span {
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--ink-4);
-  letter-spacing: 0;
+.guide-sub {
+  margin: 0;
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  line-height: 1.5;
+  color: var(--ink-3);
 }
-.guide-strip {
-  display: flex;
-  gap: 12px;
-  margin: 0 -4px;
-  padding: 2px 4px 12px;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  -webkit-overflow-scrolling: touch;
-  overscroll-behavior-x: contain;
-  scrollbar-width: thin;
-  scrollbar-color: #CBD3DC transparent;
+/* 모바일: 카드 폭 100% 세로 나열 · 데스크톱(≥768px): 2열 풀사이즈 그리드 */
+.guide-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 22px;
+  margin: 0;
+  padding: 0;
 }
-.guide-strip::-webkit-scrollbar { height: 6px; }
-.guide-strip::-webkit-scrollbar-thumb { background: #CBD3DC; border-radius: 999px; }
-.guide-strip::-webkit-scrollbar-track { background: transparent; }
-.guide-strip:focus-visible { outline: 3px solid rgba(49, 130, 246, 0.4); outline-offset: 2px; border-radius: 12px; }
-/* 모바일: 카드를 88% 폭으로 크게 — 오른쪽에 다음 카드가 살짝 보여 밀어 넘길 수 있어요 */
 .guide-item {
-  flex: 0 0 88%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
   min-width: 0;
   margin: 0;
-  scroll-snap-align: start;
 }
 .guide-badge {
   display: inline-flex;
@@ -659,7 +651,6 @@ button, input { font-family: inherit; }
 .guide-shot {
   -webkit-appearance: none;
   appearance: none;
-  position: relative;
   display: block;
   width: 100%;
   padding: 0;
@@ -681,31 +672,11 @@ button, input { font-family: inherit; }
   height: auto;
   pointer-events: none;
 }
-.guide-expand {
-  position: absolute;
-  right: 8px;
-  bottom: 8px;
-  display: inline-flex;
-  align-items: center;
-  padding: 5px 9px;
-  border-radius: 8px;
-  background: rgba(17, 24, 39, 0.74);
-  color: #FFFFFF;
-  font-size: 11.5px;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  line-height: 1.2;
-  pointer-events: none;
-}
-.guide-caption {
-  margin: 2px 2px 0;
-  font-size: 12.5px;
-  font-weight: 500;
-  color: var(--ink-3);
-  text-align: center;
+@media (min-width: 768px) {
+  .guide-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 20px; row-gap: 26px; }
 }
 
-/* ---------- Guide tap-to-zoom viewer (실제 신청 화면 크게 보기) ---------- */
+/* ---------- Guide tap-to-zoom viewer (신청 화면 확대) ---------- */
 html.viewer-open, html.viewer-open body { overflow: hidden; }
 .guide-viewer[hidden] { display: none; }
 .guide-viewer {
@@ -918,9 +889,6 @@ html.viewer-open, html.viewer-open body { overflow: hidden; }
   .plan-card { padding: 22px 20px; }
   .plan-group-head h3 { font-size: 17px; }
   .plan-group-head-sub { margin-top: 30px; }
-  .guide-item { flex-basis: 300px; }
-  .guide-badge { font-size: 13px; padding: 5px 11px; }
-  .guide-shot { border-radius: 18px; }
   .plan-card.is-featured .plan-body {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
@@ -1224,57 +1192,50 @@ html.viewer-open, html.viewer-open body { overflow: hidden; }
     </section>
 
     <!-- ============ 2-D. REAL SCREEN GUIDE ============ -->
-    <section class="section narrow" id="guide" aria-labelledby="guide-title">
+    <section class="section" id="guide" aria-labelledby="guide-title">
       <div class="card guide-card">
         <div class="guide-head">
-          <h2 id="guide-title">실제 신청 화면 미리보기</h2>
-          <span>토스모바일 · ?lid=409</span>
+          <h2 id="guide-title">개통하는 방법</h2>
+          <p class="guide-sub">실제 토스모바일 ?lid=409 신청 화면 순서대로 6단계</p>
         </div>
-        <div class="guide-strip" role="list" tabindex="0" aria-label="실제 신청 화면 6단계 미리보기 (옆으로 밀기)">
+        <div class="guide-grid" role="list" aria-label="개통하는 방법 실제 신청 화면 6단계">
           <figure class="guide-item" role="listitem">
             <span class="guide-badge">① 약관동의</span>
-            <button type="button" class="guide-shot" data-guide-src="guide/01-agree.png" data-guide-cap="① 약관동의" data-guide-alt="토스모바일 신청 1단계 약관동의 화면" aria-label="① 약관동의 화면 크게 보기">
+            <button type="button" class="guide-shot" data-guide-src="guide/01-agree.png" data-guide-cap="① 약관동의" data-guide-alt="토스모바일 신청 1단계 약관동의 화면" aria-label="① 약관동의 화면 확대">
               <img src="guide/01-agree.png" alt="토스모바일 신청 1단계 약관동의 화면" width="1280" height="630" loading="lazy" decoding="async">
-              <span class="guide-expand" aria-hidden="true">크게 보기</span>
             </button>
           </figure>
           <figure class="guide-item" role="listitem">
             <span class="guide-badge">② 본인정보·신분증</span>
-            <button type="button" class="guide-shot" data-guide-src="guide/02-idauth.png" data-guide-cap="② 본인정보·신분증" data-guide-alt="토스모바일 신청 2단계 본인정보·신분증 입력 화면" aria-label="② 본인정보·신분증 화면 크게 보기">
+            <button type="button" class="guide-shot" data-guide-src="guide/02-idauth.png" data-guide-cap="② 본인정보·신분증" data-guide-alt="토스모바일 신청 2단계 본인정보·신분증 입력 화면" aria-label="② 본인정보·신분증 화면 확대">
               <img src="guide/02-idauth.png" alt="토스모바일 신청 2단계 본인정보·신분증 입력 화면" width="1280" height="630" loading="lazy" decoding="async">
-              <span class="guide-expand" aria-hidden="true">크게 보기</span>
             </button>
           </figure>
           <figure class="guide-item" role="listitem">
             <span class="guide-badge">③ 간편인증 8종</span>
-            <button type="button" class="guide-shot" data-guide-src="guide/03-kssa.png" data-guide-cap="③ 간편인증 8종" data-guide-alt="토스모바일 신청 3단계 간편인증 8종 선택 화면" aria-label="③ 간편인증 8종 화면 크게 보기">
+            <button type="button" class="guide-shot" data-guide-src="guide/03-kssa.png" data-guide-cap="③ 간편인증 8종" data-guide-alt="토스모바일 신청 3단계 간편인증 8종 선택 화면" aria-label="③ 간편인증 8종 화면 확대">
               <img src="guide/03-kssa.png" alt="토스모바일 신청 3단계 간편인증 8종 선택 화면" width="1280" height="630" loading="lazy" decoding="async">
-              <span class="guide-expand" aria-hidden="true">크게 보기</span>
             </button>
           </figure>
           <figure class="guide-item" role="listitem">
             <span class="guide-badge">④ 배송지 주소 입력</span>
-            <button type="button" class="guide-shot" data-guide-src="guide/04-address.png" data-guide-cap="④ 배송지 주소 입력" data-guide-alt="토스모바일 신청 4단계 가입 고객정보·배송지 주소 입력 화면" aria-label="④ 배송지 주소 입력 화면 크게 보기">
+            <button type="button" class="guide-shot" data-guide-src="guide/04-address.png" data-guide-cap="④ 배송지 주소 입력" data-guide-alt="토스모바일 신청 4단계 가입 고객정보·배송지 주소 입력 화면" aria-label="④ 배송지 주소 입력 화면 확대">
               <img src="guide/04-address.png" alt="토스모바일 신청 4단계 가입 고객정보·배송지 주소 입력 화면" width="1280" height="630" loading="lazy" decoding="async">
-              <span class="guide-expand" aria-hidden="true">크게 보기</span>
             </button>
           </figure>
           <figure class="guide-item" role="listitem">
             <span class="guide-badge">⑤ 휴대폰 정보</span>
-            <button type="button" class="guide-shot" data-guide-src="guide/05-mobile.png" data-guide-cap="⑤ 휴대폰 정보" data-guide-alt="토스모바일 신청 5단계 휴대폰 개통정보 입력 화면" aria-label="⑤ 휴대폰 정보 화면 크게 보기">
+            <button type="button" class="guide-shot" data-guide-src="guide/05-mobile.png" data-guide-cap="⑤ 휴대폰 정보" data-guide-alt="토스모바일 신청 5단계 휴대폰 개통정보 입력 화면" aria-label="⑤ 휴대폰 정보 화면 확대">
               <img src="guide/05-mobile.png" alt="토스모바일 신청 5단계 휴대폰 개통정보 입력 화면" width="1280" height="630" loading="lazy" decoding="async">
-              <span class="guide-expand" aria-hidden="true">크게 보기</span>
             </button>
           </figure>
           <figure class="guide-item" role="listitem">
             <span class="guide-badge">⑥ 자동충전 선택</span>
-            <button type="button" class="guide-shot" data-guide-src="guide/06-payment.png" data-guide-cap="⑥ 자동충전 선택" data-guide-alt="토스모바일 신청 6단계 자동충전 선택·가입신청 화면" aria-label="⑥ 자동충전 선택 화면 크게 보기">
+            <button type="button" class="guide-shot" data-guide-src="guide/06-payment.png" data-guide-cap="⑥ 자동충전 선택" data-guide-alt="토스모바일 신청 6단계 자동충전 선택·가입신청 화면" aria-label="⑥ 자동충전 선택 화면 확대">
               <img src="guide/06-payment.png" alt="토스모바일 신청 6단계 자동충전 선택·가입신청 화면" width="1280" height="630" loading="lazy" decoding="async">
-              <span class="guide-expand" aria-hidden="true">크게 보기</span>
             </button>
           </figure>
         </div>
-        <p class="guide-caption">옆으로 밀기 · 사진을 누르면 크게 보기</p>
       </div>
     </section>
 
@@ -1312,19 +1273,19 @@ html.viewer-open, html.viewer-open body { overflow: hidden; }
       <li>1+1 혜택(383·363)은 최초 2개월 기준이며, 3개월차부터는 정상 월 요금(38,300원 / 36,300원)이 적용돼요. (지정 요금제 90일 정상 유지 기준 · 중도 해지 시 원청 정책 적용)</li>
       <li>6개월 선납 175,000원은 383 마이LTE선불로켓 6개월분 일시납 · 정상 229,800원(월 38,300원×6) 대비 54,800원 할인</li>
       <li>그 외 정액형 6종은 1개월 기본료 기준 (1+1 혜택 없음) · 모든 금액 VAT 포함</li>
-      <li>타 통신사 연체 있어도 가능 (동일 원청 자체 미납 제외)</li>
+      <li>타 통신사 연체 있어도 가능</li>
     </ul>
   </footer>
 
 </div>
 
-<!-- ============ 6. TAP-TO-ZOOM VIEWER (실제 신청 화면 크게 보기) ============ -->
+<!-- ============ 6. TAP-TO-ZOOM VIEWER (신청 화면 확대) ============ -->
 <div class="guide-viewer" id="guide-viewer" hidden role="dialog" aria-modal="true" aria-labelledby="guide-viewer-cap">
   <p class="guide-viewer-cap" id="guide-viewer-cap"></p>
   <div class="guide-viewer-stage" id="guide-viewer-stage">
     <img class="guide-viewer-img" id="guide-viewer-img" src="guide/01-agree.png" alt="" width="1280" height="630" draggable="false">
   </div>
-  <button type="button" class="guide-viewer-close" id="guide-viewer-close" aria-label="크게 보기 닫기">×</button>
+  <button type="button" class="guide-viewer-close" id="guide-viewer-close" aria-label="확대 화면 닫기">×</button>
   <p class="guide-viewer-hint">사진을 누르면 확대 · 바깥을 누르거나 × 로 닫기</p>
 </div>
 
