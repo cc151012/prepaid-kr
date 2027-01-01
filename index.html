@@ -12,7 +12,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%233182F6'/%3E%3Ccircle cx='32' cy='32' r='12' fill='white'/%3E%3C/svg%3E">
 <style>
 /* ============================================================
-   전국 선불폰 (383 · 363) — 독립 1페이지
+   전국 선불폰 (383 · 363) — 독립 1페이지 (단일 신청하기 CTA · v5)
    Toss-style minimal · 외부 리소스 0개 (폰트·스크립트 모두 로컬/시스템)
    ============================================================ */
 :root {
@@ -208,13 +208,6 @@ button, input { font-family: inherit; }
   box-shadow: var(--shadow-btn);
 }
 .btn-primary:hover { background: #2A76EA; }
-.btn-secondary {
-  background: #E8F3FF;
-  color: var(--blue-strong);
-  box-shadow: inset 0 0 0 1.5px #B9D7FF, 0 2px 8px rgba(49, 130, 246, 0.08);
-}
-.btn-secondary:hover { background: #DBEAFF; }
-
 /* ---------- Comparison card ---------- */
 .compare-card {
   background: var(--surface);
@@ -371,12 +364,10 @@ button, input { font-family: inherit; }
   color: var(--ink-3);
 }
 
-/* ---------- Plan selector cards ---------- */
+/* ---------- Plan info cards (always visible, read-only) ---------- */
 .plan-grid { display: grid; gap: 12px; }
 
 .plan-card {
-  -webkit-appearance: none;
-  appearance: none;
   display: flex;
   align-items: flex-start;
   gap: 12px;
@@ -388,28 +379,13 @@ button, input { font-family: inherit; }
   box-shadow: var(--shadow-card);
   text-align: left;
   color: inherit;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-  transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.12s ease, background-color 0.16s ease;
 }
-.plan-card:hover { border-color: #D2E4FF; }
-.plan-card:active { transform: scale(0.99); }
-.plan-card.is-selected {
-  border-color: var(--blue);
-  box-shadow: 0 10px 26px rgba(49, 130, 246, 0.16);
-}
-.plan-card:focus-visible { outline: 3px solid rgba(49, 130, 246, 0.4); outline-offset: 2px; }
 
 /* 6개월 선납 추천 카드 */
 .plan-card.is-featured {
   grid-column: 1 / -1;
   background: linear-gradient(135deg, #E8F3FF 0%, #F6FAFF 100%);
   border-color: rgba(49, 130, 246, 0.22);
-}
-.plan-card.is-featured:hover { border-color: #9CC5FF; }
-.plan-card.is-featured.is-selected {
-  border-color: var(--blue);
-  box-shadow: 0 10px 26px rgba(49, 130, 246, 0.2);
 }
 .plan-card.is-featured .plan-price-row { border-top-color: rgba(49, 130, 246, 0.22); }
 .plan-save {
@@ -425,29 +401,6 @@ button, input { font-family: inherit; }
   line-height: 1.3;
   box-shadow: inset 0 0 0 1px rgba(49, 130, 246, 0.25);
 }
-
-.plan-radio {
-  flex: 0 0 auto;
-  position: relative;
-  width: 22px;
-  height: 22px;
-  margin-top: 1px;
-  border-radius: 50%;
-  border: 2px solid #CED3DA;
-  background: #FFFFFF;
-  transition: border-color 0.16s ease;
-}
-.plan-radio::after {
-  content: "";
-  position: absolute;
-  inset: 4px;
-  border-radius: 50%;
-  background: var(--blue);
-  transform: scale(0);
-  transition: transform 0.16s ease;
-}
-.plan-card.is-selected .plan-radio { border-color: var(--blue); }
-.plan-card.is-selected .plan-radio::after { transform: scale(1); }
 
 .plan-body {
   display: flex;
@@ -522,11 +475,18 @@ button, input { font-family: inherit; }
   letter-spacing: -0.03em;
   color: var(--ink);
 }
-.plan-card.is-selected .plan-total strong { color: var(--blue); }
 .plan-monthly {
   font-size: 12.5px;
   font-weight: 500;
   color: var(--ink-4);
+}
+.plan-fine {
+  margin-top: 7px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.45;
+  color: var(--ink-3);
 }
 .plan-card.is-featured .plan-total strong { color: var(--blue); }
 
@@ -569,28 +529,9 @@ button, input { font-family: inherit; }
   letter-spacing: -0.03em;
   color: var(--ink);
 }
-.step-group + .step-group {
-  margin-top: 18px;
-  padding-top: 18px;
-  border-top: 1px solid var(--line-2);
-}
-.step-group-tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 5px 10px;
-  border-radius: 999px;
-  background: var(--blue-soft);
-  color: var(--blue-strong);
-  font-size: 12.5px;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  line-height: 1.3;
-}
-.step-group-tag.is-muted { background: #F2F4F6; color: var(--ink-2); }
 .step-list {
   list-style: none;
-  margin: 12px 0 0;
+  margin: 0;
   padding: 0;
   display: grid;
   gap: 8px;
@@ -640,20 +581,20 @@ button, input { font-family: inherit; }
 }
 .step-list li.is-key .step-text p { color: var(--blue-strong); font-weight: 500; }
 .step-text p b { font-weight: 700; }
-.step-link {
-  -webkit-appearance: none;
-  appearance: none;
-  border: 0;
-  background: transparent;
-  padding: 0;
-  font: inherit;
-  font-weight: 700;
-  color: var(--blue-strong);
-  cursor: pointer;
-  text-decoration: underline;
-  text-underline-offset: 3px;
+.step-cta {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 8px;
+  margin: 0 1px;
+  border-radius: 7px;
+  background: var(--blue);
+  color: #FFFFFF;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 1.45;
+  vertical-align: baseline;
 }
-.step-link:focus-visible { outline: 3px solid rgba(49, 130, 246, 0.4); outline-offset: 2px; border-radius: 4px; }
 
 /* ---------- Real-screen guide gallery ---------- */
 .guide-card { padding-bottom: 14px; }
@@ -801,340 +742,6 @@ button, input { font-family: inherit; }
   color: var(--ink-3);
 }
 
-/* ---------- Inline USIM form ---------- */
-.form-card { scroll-margin-top: 16px; }
-.form-card[hidden] { display: none; }
-
-.is-revealing { animation: cardRise 0.34s cubic-bezier(0.22, 0.61, 0.36, 1) both; }
-@keyframes cardRise {
-  from { opacity: 0; transform: translateY(14px); }
-  to { opacity: 1; transform: none; }
-}
-
-.form-head .chip { margin-bottom: 10px; }
-.form-head h2 {
-  margin: 0;
-  font-size: 21px;
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  line-height: 1.3;
-  color: var(--ink);
-}
-.form-head p {
-  margin: 6px 0 0;
-  font-size: 13.5px;
-  line-height: 1.5;
-  color: var(--ink-3);
-}
-
-#usim-form-el {
-  margin-top: 18px;
-  display: grid;
-  gap: 16px;
-}
-#usim-form-el[hidden] { display: none; }
-
-.field {
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-  min-width: 0;
-}
-.field label,
-.field .label {
-  font-size: 13.5px;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  color: var(--ink-2);
-}
-.label-sub {
-  margin-left: 4px;
-  font-size: 12.5px;
-  font-weight: 500;
-  color: var(--ink-4);
-}
-.field input {
-  width: 100%;
-  height: 54px;
-  padding: 0 16px;
-  border: 1.5px solid transparent;
-  border-radius: 14px;
-  background: #F2F4F6;
-  color: var(--ink);
-  font-size: 16px;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  transition: border-color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
-  -webkit-appearance: none;
-  appearance: none;
-}
-.field input::placeholder { color: #A6B0BC; font-weight: 500; }
-.field input:focus {
-  outline: none;
-  border-color: var(--blue);
-  background: #FFFFFF;
-  box-shadow: 0 0 0 3px rgba(49, 130, 246, 0.14);
-}
-.field.has-error input {
-  border-color: var(--red);
-  background: #FFF6F6;
-}
-.field.has-error input:focus { box-shadow: 0 0 0 3px rgba(240, 68, 82, 0.14); }
-.field-error {
-  margin: 0;
-  padding-left: 2px;
-  font-size: 12.5px;
-  font-weight: 600;
-  line-height: 1.4;
-  color: var(--red);
-}
-.field-error[hidden] { display: none; }
-.field-hint {
-  margin: -1px 0 0;
-  padding-left: 2px;
-  font-size: 12.5px;
-  font-weight: 500;
-  line-height: 1.45;
-  color: var(--ink-3);
-}
-
-.segmented {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 6px;
-  padding: 5px;
-  border-radius: 15px;
-  background: #F2F4F6;
-}
-.segmented.segmented-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.seg-btn {
-  -webkit-appearance: none;
-  appearance: none;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 1px;
-  min-height: 50px;
-  padding: 6px 4px;
-  border: 0;
-  border-radius: 11px;
-  background: transparent;
-  color: var(--ink-3);
-  font-size: 13.5px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  line-height: 1.25;
-  white-space: nowrap;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-  transition: background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
-}
-.seg-btn small {
-  font-size: 11.5px;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  color: var(--ink-3);
-}
-.seg-btn.is-selected small { color: var(--blue-strong); }
-.seg-btn.is-selected {
-  background: #FFFFFF;
-  color: var(--blue-strong);
-  box-shadow: 0 2px 8px rgba(17, 24, 39, 0.08);
-}
-.seg-btn:focus-visible { outline: 3px solid rgba(49, 130, 246, 0.4); outline-offset: 2px; }
-
-.field select {
-  width: 100%;
-  height: 54px;
-  padding: 0 44px 0 16px;
-  border: 1.5px solid transparent;
-  border-radius: 14px;
-  background-color: #F2F4F6;
-  color: var(--ink);
-  font-family: inherit;
-  font-size: 15px;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  -webkit-appearance: none;
-  appearance: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' fill='none' stroke='%236B7684' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: right 16px center;
-  cursor: pointer;
-  transition: border-color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
-}
-.field select:focus {
-  outline: none;
-  border-color: var(--blue);
-  background-color: #FFFFFF;
-  box-shadow: 0 0 0 3px rgba(49, 130, 246, 0.14);
-}
-.field select.is-picked { color: var(--blue-strong); }
-
-/* live summary */
-.summary {
-  display: grid;
-  gap: 9px;
-  padding: 16px 16px 14px;
-  border-radius: 16px;
-  background: #F7F9FC;
-}
-.summary-row {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 12px;
-}
-.summary-row > span {
-  flex: 0 0 auto;
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--ink-3);
-}
-.summary-row > strong {
-  min-width: 0;
-  font-size: 14px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  text-align: right;
-  color: var(--ink);
-}
-.summary-row.is-total {
-  margin-top: 2px;
-  padding-top: 11px;
-  border-top: 1px solid var(--line);
-  align-items: center;
-}
-.summary-row.is-total > span { font-size: 14px; font-weight: 700; color: var(--ink-2); }
-.summary-total {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  line-height: 1.15;
-}
-.summary-total strong {
-  display: inline-block;
-  font-size: 23px;
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  color: var(--blue);
-}
-.summary-total strong.pop { animation: pricePop 0.28s ease; }
-@keyframes pricePop {
-  0% { transform: scale(1); }
-  45% { transform: scale(1.06); }
-  100% { transform: scale(1); }
-}
-.summary-total em {
-  margin-top: 2px;
-  font-style: normal;
-  font-size: 12px;
-  font-weight: 500;
-  color: var(--ink-4);
-}
-.summary-bank {
-  display: grid;
-  gap: 3px;
-  margin-top: 2px;
-  padding: 12px 13px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: #FFFFFF;
-}
-.summary-bank .bank-label {
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--ink-3);
-}
-.summary-bank p {
-  margin: 0;
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--ink-2);
-  line-height: 1.45;
-}
-.summary-bank .bank-account {
-  font-size: 13.5px;
-  font-weight: 700;
-  color: var(--ink);
-  overflow-wrap: anywhere;
-}
-
-.form-foot {
-  margin: -6px 0 0;
-  text-align: center;
-  font-size: 12px;
-  color: var(--ink-4);
-}
-
-/* confirmation card */
-.confirm-card { outline: none; }
-.confirm-card[hidden] { display: none; }
-.confirm-icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 46px;
-  height: 46px;
-  margin-bottom: 10px;
-  border-radius: 50%;
-  background: var(--blue-soft);
-  color: var(--blue);
-  font-size: 22px;
-  font-weight: 800;
-  line-height: 1;
-}
-.confirm-card h3 {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 0;
-  font-size: 20px;
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  color: var(--ink);
-}
-.confirm-list {
-  margin: 14px 0 0;
-  border-top: 1px solid var(--line-2);
-}
-.confirm-row {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 14px;
-  padding: 11px 2px;
-  border-bottom: 1px solid var(--line-2);
-}
-.confirm-row dt {
-  flex: 0 0 auto;
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--ink-3);
-}
-.confirm-row dd {
-  margin: 0;
-  min-width: 0;
-  font-size: 13.5px;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  text-align: right;
-  color: var(--ink);
-  overflow-wrap: anywhere;
-}
-.confirm-note {
-  margin: 14px 0 0;
-  padding: 11px 13px;
-  border-radius: 12px;
-  background: #F7F8FA;
-  font-size: 12.5px;
-  line-height: 1.5;
-  color: var(--ink-3);
-}
-.confirm-card .btn { margin-top: 14px; min-height: 50px; font-size: 15.5px; border-radius: 14px; }
-
 /* ---------- Footnote ---------- */
 .footnote { padding: 28px 4px 44px; }
 .footnote ul {
@@ -1257,10 +864,8 @@ button, input { font-family: inherit; }
           <div class="hero-cta">
             <a class="btn btn-primary" id="cta-direct"
                href="https://online.tossmobile.co.kr/form/lgt/?lid=409"
-               target="_blank" rel="noopener">유심 없어요 → 신청하고 택배 받기</a>
-            <p class="cta-note">토스모바일 LG 선불 · 배송지 주소 입력하면 유심이 택배로 와요</p>
-            <button type="button" class="btn btn-secondary" id="open-usim-form"
-                    aria-expanded="false" aria-controls="usim-form">편의점 유심 있어요 → 유심번호 접수하기</button>
+               target="_blank" rel="noopener">신청하기</a>
+            <p class="cta-note">토스모바일 LG 선불 · 신청서 접수되면 확인 후 바로 연락드려요</p>
           </div>
         </div>
 
@@ -1292,11 +897,11 @@ button, input { font-family: inherit; }
       </div>
     </section>
 
-    <!-- ============ 2-B. PLAN SELECTOR ============ -->
+    <!-- ============ 2-B. PLAN INFO CARDS ============ -->
     <section class="section" id="plans" aria-labelledby="plans-title">
       <div class="section-head">
-        <h2 id="plans-title">요금제 선택</h2>
-        <p>정액형 8종 + 6개월 선납 · 고르면 아래 접수에 그대로 담겨요</p>
+        <h2 id="plans-title">요금제 안내</h2>
+        <p>정액형 8종 + 6개월 선납 · 모든 금액 VAT 포함</p>
       </div>
 
       <div class="plan-group-head">
@@ -1304,49 +909,48 @@ button, input { font-family: inherit; }
         <span>1+1개월 혜택 · 6개월 선납</span>
       </div>
 
-      <div class="plan-grid" role="radiogroup" aria-labelledby="plans-benefit-title">
+      <div class="plan-grid" aria-labelledby="plans-benefit-title">
 
-        <button type="button" class="plan-card is-selected" data-plan="383" role="radio" aria-checked="true">
-          <span class="plan-radio" aria-hidden="true"></span>
-          <span class="plan-body">
-            <span class="plan-top">
+        <article class="plan-card" data-plan="383">
+          <div class="plan-body">
+            <div class="plan-top">
               <span class="plan-name">383 · 마이LTE선불로켓</span>
               <span class="chip chip-blue">추천</span>
               <span class="chip chip-benefit">1+1개월 혜택</span>
-            </span>
+            </div>
             <span class="plan-spec">10.3GB + 최대 3Mbps</span>
             <span class="plan-voice">통화/문자 기본제공(부가 50분)</span>
             <span class="plan-price-row">
               <span class="plan-total">2개월<strong>38,300원</strong></span>
               <span class="plan-monthly">월 19,150원 꼴</span>
             </span>
-          </span>
-        </button>
+            <span class="plan-fine">3개월차부터 정상 요금 월 38,300원</span>
+          </div>
+        </article>
 
-        <button type="button" class="plan-card" data-plan="363" role="radio" aria-checked="false">
-          <span class="plan-radio" aria-hidden="true"></span>
-          <span class="plan-body">
-            <span class="plan-top">
+        <article class="plan-card" data-plan="363">
+          <div class="plan-body">
+            <div class="plan-top">
               <span class="plan-name">363 · 마이LTE선불슬림</span>
               <span class="chip chip-benefit">1+1개월 혜택</span>
-            </span>
+            </div>
             <span class="plan-spec">300MB + 최대 3Mbps</span>
             <span class="plan-voice">통화/문자 기본제공(부가 50분)</span>
             <span class="plan-price-row">
               <span class="plan-total">2개월<strong>36,300원</strong></span>
               <span class="plan-monthly">월 18,150원 꼴</span>
             </span>
-          </span>
-        </button>
+            <span class="plan-fine">3개월차부터 정상 요금 월 36,300원</span>
+          </div>
+        </article>
 
-        <button type="button" class="plan-card is-featured" data-plan="383-6m" role="radio" aria-checked="false">
-          <span class="plan-radio" aria-hidden="true"></span>
-          <span class="plan-body">
-            <span class="plan-top">
+        <article class="plan-card is-featured" data-plan="383-6m">
+          <div class="plan-body">
+            <div class="plan-top">
               <span class="plan-name">383 · 6개월 선납</span>
               <span class="chip chip-blue">인기</span>
               <span class="chip chip-benefit">6개월 선납</span>
-            </span>
+            </div>
             <span class="plan-spec">마이LTE선불로켓 · 10.3GB + 최대 3Mbps</span>
             <span class="plan-voice">통화/문자 기본제공(부가 50분)</span>
             <span class="plan-price-row">
@@ -1354,8 +958,8 @@ button, input { font-family: inherit; }
               <span class="plan-monthly">월 29,166원 꼴</span>
               <span class="plan-save">정상 229,800원 대비 54,800원 할인</span>
             </span>
-          </span>
-        </button>
+          </div>
+        </article>
 
       </div>
 
@@ -1364,98 +968,92 @@ button, input { font-family: inherit; }
         <span>6종 · 1개월 기본료</span>
       </div>
 
-      <div class="plan-grid plan-grid-regular" role="radiogroup" aria-labelledby="plans-regular-title">
+      <div class="plan-grid plan-grid-regular" aria-labelledby="plans-regular-title">
 
-            <button type="button" class="plan-card" data-plan="lite" role="radio" aria-checked="false">
-              <span class="plan-radio" aria-hidden="true"></span>
-              <span class="plan-body">
-                <span class="plan-top">
-                  <span class="plan-name">마이LTE선불라이트</span>
-                </span>
-                <span class="plan-spec">300MB + 최대 1Mbps</span>
-                <span class="plan-voice">통화/문자 기본제공(부가 50분)</span>
-                <span class="plan-price-row">
-                  <span class="plan-total">1개월<strong>29,700원</strong></span>
-                  <span class="plan-monthly">VAT 포함</span>
-                </span>
-              </span>
-            </button>
+        <article class="plan-card" data-plan="lite">
+          <div class="plan-body">
+            <div class="plan-top">
+              <span class="plan-name">마이LTE선불라이트</span>
+            </div>
+            <span class="plan-spec">300MB + 최대 1Mbps</span>
+            <span class="plan-voice">통화/문자 기본제공(부가 50분)</span>
+            <span class="plan-price-row">
+              <span class="plan-total">1개월<strong>29,700원</strong></span>
+              <span class="plan-monthly">VAT 포함</span>
+            </span>
+          </div>
+        </article>
 
-            <button type="button" class="plan-card" data-plan="15g" role="radio" aria-checked="false">
-              <span class="plan-radio" aria-hidden="true"></span>
-              <span class="plan-body">
-                <span class="plan-top">
-                  <span class="plan-name">마이LTE선불15G+</span>
-                </span>
-                <span class="plan-spec">15GB + 최대 3Mbps</span>
-                <span class="plan-voice">통화 100분 · 문자 100건</span>
-                <span class="plan-price-row">
-                  <span class="plan-total">1개월<strong>39,000원</strong></span>
-                  <span class="plan-monthly">VAT 포함</span>
-                </span>
-              </span>
-            </button>
+        <article class="plan-card" data-plan="15g">
+          <div class="plan-body">
+            <div class="plan-top">
+              <span class="plan-name">마이LTE선불15G+</span>
+            </div>
+            <span class="plan-spec">15GB + 최대 3Mbps</span>
+            <span class="plan-voice">통화 100분 · 문자 100건</span>
+            <span class="plan-price-row">
+              <span class="plan-total">1개월<strong>39,000원</strong></span>
+              <span class="plan-monthly">VAT 포함</span>
+            </span>
+          </div>
+        </article>
 
-            <button type="button" class="plan-card" data-plan="5g20" role="radio" aria-checked="false">
-              <span class="plan-radio" aria-hidden="true"></span>
-              <span class="plan-body">
-                <span class="plan-top">
-                  <span class="plan-name">토스5G선불 20GB+</span>
-                  <span class="chip chip-dark">5G</span>
-                </span>
-                <span class="plan-spec">20GB + 최대 3Mbps</span>
-                <span class="plan-voice">통화/문자 기본제공</span>
-                <span class="plan-price-row">
-                  <span class="plan-total">1개월<strong>46,200원</strong></span>
-                  <span class="plan-monthly">VAT 포함</span>
-                </span>
-              </span>
-            </button>
+        <article class="plan-card" data-plan="5g20">
+          <div class="plan-body">
+            <div class="plan-top">
+              <span class="plan-name">토스5G선불 20GB+</span>
+              <span class="chip chip-dark">5G</span>
+            </div>
+            <span class="plan-spec">20GB + 최대 3Mbps</span>
+            <span class="plan-voice">통화/문자 기본제공</span>
+            <span class="plan-price-row">
+              <span class="plan-total">1개월<strong>46,200원</strong></span>
+              <span class="plan-monthly">VAT 포함</span>
+            </span>
+          </div>
+        </article>
 
-            <button type="button" class="plan-card" data-plan="11g" role="radio" aria-checked="false">
-              <span class="plan-radio" aria-hidden="true"></span>
-              <span class="plan-body">
-                <span class="plan-top">
-                  <span class="plan-name">마이LTE선불11G</span>
-                </span>
-                <span class="plan-spec">11GB + 최대 3Mbps</span>
-                <span class="plan-voice">통화/문자 기본제공(부가 300분)</span>
-                <span class="plan-price-row">
-                  <span class="plan-total">1개월<strong>50,600원</strong></span>
-                  <span class="plan-monthly">VAT 포함</span>
-                </span>
-              </span>
-            </button>
+        <article class="plan-card" data-plan="11g">
+          <div class="plan-body">
+            <div class="plan-top">
+              <span class="plan-name">마이LTE선불11G</span>
+            </div>
+            <span class="plan-spec">11GB + 최대 3Mbps</span>
+            <span class="plan-voice">통화/문자 기본제공(부가 300분)</span>
+            <span class="plan-price-row">
+              <span class="plan-total">1개월<strong>50,600원</strong></span>
+              <span class="plan-monthly">VAT 포함</span>
+            </span>
+          </div>
+        </article>
 
-            <button type="button" class="plan-card" data-plan="11gplus" role="radio" aria-checked="false">
-              <span class="plan-radio" aria-hidden="true"></span>
-              <span class="plan-body">
-                <span class="plan-top">
-                  <span class="plan-name">마이LTE선불11G+</span>
-                </span>
-                <span class="plan-spec">11GB + 일 2GB + 최대 3Mbps</span>
-                <span class="plan-voice">통화/문자 기본제공</span>
-                <span class="plan-price-row">
-                  <span class="plan-total">1개월<strong>55,000원</strong></span>
-                  <span class="plan-monthly">VAT 포함</span>
-                </span>
-              </span>
-            </button>
+        <article class="plan-card" data-plan="11gplus">
+          <div class="plan-body">
+            <div class="plan-top">
+              <span class="plan-name">마이LTE선불11G+</span>
+            </div>
+            <span class="plan-spec">11GB + 일 2GB + 최대 3Mbps</span>
+            <span class="plan-voice">통화/문자 기본제공</span>
+            <span class="plan-price-row">
+              <span class="plan-total">1개월<strong>55,000원</strong></span>
+              <span class="plan-monthly">VAT 포함</span>
+            </span>
+          </div>
+        </article>
 
-            <button type="button" class="plan-card" data-plan="daily5g" role="radio" aria-checked="false">
-              <span class="plan-radio" aria-hidden="true"></span>
-              <span class="plan-body">
-                <span class="plan-top">
-                  <span class="plan-name">마이정액선불매일5G+</span>
-                </span>
-                <span class="plan-spec">매일 5GB + 최대 5Mbps</span>
-                <span class="plan-voice">통화/문자 기본제공(나눠쓰기 11GB)</span>
-                <span class="plan-price-row">
-                  <span class="plan-total">1개월<strong>66,000원</strong></span>
-                  <span class="plan-monthly">VAT 포함</span>
-                </span>
-              </span>
-            </button>
+        <article class="plan-card" data-plan="daily5g">
+          <div class="plan-body">
+            <div class="plan-top">
+              <span class="plan-name">마이정액선불매일5G+</span>
+            </div>
+            <span class="plan-spec">매일 5GB + 최대 5Mbps</span>
+            <span class="plan-voice">통화/문자 기본제공(나눠쓰기 11GB)</span>
+            <span class="plan-price-row">
+              <span class="plan-total">1개월<strong>66,000원</strong></span>
+              <span class="plan-monthly">VAT 포함</span>
+            </span>
+          </div>
+        </article>
 
       </div>
     </section>
@@ -1465,50 +1063,29 @@ button, input { font-family: inherit; }
       <div class="card steps-card">
         <h2 id="steps-title">개통 절차</h2>
 
-        <div class="step-group">
-          <span class="step-group-tag">유심 없어요 (택배 수령)</span>
-          <ol class="step-list">
-            <li>
-              <span class="step-num" aria-hidden="true">1</span>
-              <div class="step-text">
-                <strong>요금제 고르기</strong>
-                <p>위 혜택·정액형 중 선택</p>
-              </div>
-            </li>
-            <li>
-              <span class="step-num" aria-hidden="true">2</span>
-              <div class="step-text">
-                <strong>온라인 신청서 작성</strong>
-                <p>위 신청하고 택배 받기에서 본인인증·배송지 입력</p>
-              </div>
-            </li>
-            <li class="is-key">
-              <span class="step-num" aria-hidden="true">3</span>
-              <div class="step-text">
-                <strong>유심 수령 후 알려 주기</strong>
-                <p>유심번호는 미리 메모해 두니, 받으신 뒤 아래 <button type="button" class="step-link" aria-controls="usim-form" aria-expanded="false" data-open-form>접수</button>로 <b>‘유심 받았어요’</b>만 남겨 주시면 바로 개통해 드려요!</p>
-              </div>
-            </li>
-          </ol>
-        </div>
-
-        <div class="step-group">
-          <span class="step-group-tag is-muted">편의점 유심 있어요</span>
-          <ol class="step-list">
-            <li>
-              <span class="step-num" aria-hidden="true">1</span>
-              <div class="step-text"><strong>요금제 고르기</strong></div>
-            </li>
-            <li>
-              <span class="step-num" aria-hidden="true">2</span>
-              <div class="step-text"><strong>아래 <button type="button" class="step-link" aria-controls="usim-form" aria-expanded="false" data-open-form>유심번호 접수하기 ↓</button>로 번호·입금 확인</strong></div>
-            </li>
-            <li>
-              <span class="step-num" aria-hidden="true">3</span>
-              <div class="step-text"><strong>순차 개통 안내</strong></div>
-            </li>
-          </ol>
-        </div>
+        <ol class="step-list">
+          <li>
+            <span class="step-num" aria-hidden="true">1</span>
+            <div class="step-text">
+              <strong>요금제 확인하기</strong>
+              <p>위 혜택·정액형 요금제 중 원하는 상품 확인</p>
+            </div>
+          </li>
+          <li>
+            <span class="step-num" aria-hidden="true">2</span>
+            <div class="step-text">
+              <strong><span class="step-cta">신청하기</span>로 신청서 작성</strong>
+              <p>본인인증(간편인증 8종)·신분증·배송지 입력</p>
+            </div>
+          </li>
+          <li class="is-key">
+            <span class="step-num" aria-hidden="true">3</span>
+            <div class="step-text">
+              <strong>확인 후 연락 · 개통 진행</strong>
+              <p>접수 내용 확인 후 직접 연락드리고 순차 개통<br><b>택배 유심은 수령만 알려 주시면 바로 개통!</b></p>
+            </div>
+          </li>
+        </ol>
       </div>
     </section>
 
@@ -1574,103 +1151,13 @@ button, input { font-family: inherit; }
       </div>
     </section>
 
-    <!-- ============ 4. INLINE USIM FORM ============ -->
-    <section class="section narrow" id="usim-section" aria-labelledby="usim-title">
-      <div class="card form-card" id="usim-form" hidden>
-
-        <form id="usim-form-el" novalidate>
-          <div class="form-head">
-            <span class="chip chip-blue">유심 접수</span>
-            <h2 id="usim-title">유심 접수 → 번호 보내기</h2>
-            <p>유심 뒷면 번호를 남겨 주세요. 택배로 받으신 분은 ‘수령완료’만 적어도 돼요. 확인 후 문자로 안내드려요.</p>
-          </div>
-
-          <div class="field">
-            <span class="label" id="lbl-plan">요금제 선택</span>
-            <div class="segmented segmented-3" role="group" aria-labelledby="lbl-plan">
-              <button type="button" class="seg-btn is-selected" data-plan="383" aria-pressed="true"><span>383 · 1+1</span><small>38,300원</small></button>
-              <button type="button" class="seg-btn" data-plan="363" aria-pressed="false"><span>363 · 1+1</span><small>36,300원</small></button>
-              <button type="button" class="seg-btn" data-plan="383-6m" aria-pressed="false"><span>383 · 6개월</span><small>175,000원</small></button>
-            </div>
-            <select id="f-plan" aria-label="다른 정액형 요금제 6종 선택">
-              <option value="">다른 정액형 요금제 6종 (1개월)</option>
-              <option value="lite">마이LTE선불라이트 · 29,700원</option>
-              <option value="15g">마이LTE선불15G+ · 39,000원</option>
-              <option value="5g20">토스5G선불 20GB+ · 46,200원</option>
-              <option value="11g">마이LTE선불11G · 50,600원</option>
-              <option value="11gplus">마이LTE선불11G+ · 55,000원</option>
-              <option value="daily5g">마이정액선불매일5G+ · 66,000원</option>
-            </select>
-          </div>
-
-          <div class="field" id="field-name">
-            <label for="f-name">이름 <span class="label-sub">개통자 본인</span></label>
-            <input id="f-name" name="name" type="text" autocomplete="name" placeholder="홍길동"
-                   maxlength="30" aria-describedby="err-name" aria-invalid="false">
-            <p class="field-error" id="err-name" hidden></p>
-          </div>
-
-          <div class="field" id="field-phone">
-            <label for="f-phone">연락처 <span class="label-sub">문자 수신 가능 번호</span></label>
-            <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel"
-                   placeholder="휴대폰 번호" maxlength="13" aria-describedby="err-phone" aria-invalid="false">
-            <p class="field-error" id="err-phone" hidden></p>
-          </div>
-
-          <div class="field" id="field-usim">
-            <label for="f-usim">유심번호 <span class="label-sub">모두의 유심 원칩 / LG 공용 유심 뒷면 번호</span></label>
-            <input id="f-usim" name="usim" type="text" inputmode="text" autocomplete="off"
-                   placeholder="유심 뒷면 숫자 또는 수령완료" maxlength="24" aria-describedby="hint-usim err-usim" aria-invalid="false">
-            <p class="field-hint" id="hint-usim">택배로 받으신 분은 ‘수령완료’만 적으셔도 돼요</p>
-            <p class="field-error" id="err-usim" hidden></p>
-          </div>
-
-          <div class="summary" aria-live="polite">
-            <div class="summary-row">
-              <span>선택한 요금제</span>
-              <strong id="sum-plan">383 · 마이LTE선불로켓</strong>
-            </div>
-            <div class="summary-row">
-              <span id="sum-benefit-label">2개월 혜택</span>
-              <strong id="sum-benefit">1+1 (1개월 내면 1개월 더)</strong>
-            </div>
-            <div class="summary-row is-total">
-              <span>결제 금액</span>
-              <span class="summary-total">
-                <strong id="sum-price">38,300원</strong>
-                <em id="sum-monthly">월 19,150원 꼴</em>
-              </span>
-            </div>
-            <div class="summary-bank">
-              <span class="bank-label">입금 안내</span>
-              <p>입금자명 = 개통자명</p>
-              <p class="bank-account" data-bank-info></p>
-            </div>
-          </div>
-
-          <button type="submit" class="btn btn-primary" id="submit-btn">접수 내용 확인하기</button>
-          <p class="form-foot">확인 화면에서 메일(cc151012@gmail.com)로 바로 보낼 수 있어요.</p>
-        </form>
-
-        <div class="confirm-card" id="confirm-card" tabindex="-1" hidden>
-          <div class="confirm-icon" aria-hidden="true">✓</div>
-          <h3>접수 내용 확인</h3>
-          <dl class="confirm-list" id="confirm-list"></dl>
-          <p class="confirm-note">아래 버튼을 눌러 메일 전송을 완료해 주세요. 입금 확인 후 순차 개통 안내해 드려요.</p>
-          <a class="btn btn-primary" id="mailto-btn" href="mailto:cc151012@gmail.com" style="margin-bottom:8px">메일로 접수 보내기</a>
-          <button type="button" class="btn btn-secondary" id="edit-btn">다시 작성하기</button>
-        </div>
-
-      </div>
-    </section>
-
   </main>
 
   <!-- ============ 5. FOOTNOTE ============ -->
   <footer class="footnote narrow">
     <ul>
       <li>내국인·외국인등록증 보유자(여권 불가) · 미성년자는 법정대리인 정보 필요 · 1인 1회선 한정</li>
-      <li>2개월 혜택은 지정 요금제(383·363) 90일 정상 유지 기준 (중도 해지 시 원청 정책 적용)</li>
+      <li>1+1 혜택(383·363)은 최초 2개월 기준이며, 3개월차부터는 정상 월 요금(38,300원 / 36,300원)이 적용돼요. (지정 요금제 90일 정상 유지 기준 · 중도 해지 시 원청 정책 적용)</li>
       <li>6개월 선납 175,000원은 383 마이LTE선불로켓 6개월분 일시납 · 정상 229,800원(월 38,300원×6) 대비 54,800원 할인</li>
       <li>그 외 정액형 6종은 1개월 기본료 기준 (1+1 혜택 없음) · 모든 금액 VAT 포함</li>
       <li>타 통신사 연체 있어도 가능 (동일 원청 자체 미납 제외)</li>
@@ -1679,313 +1166,5 @@ button, input { font-family: inherit; }
 
 </div>
 
-<script>
-/* =========================================================================
-   설정 (CONFIG) — 정식 오픈 전 여기만 바꾸면 됩니다.
-   -------------------------------------------------------------------------
-   1) BANK_INFO : 입금 계좌 안내 문구.
-      지금은 계좌번호를 넣지 않은 '자리표시자'입니다. 확정되면 실제 계좌로 교체하세요.
-      예) '카카오뱅크 3333-00-0000000 (예금주: 추성한)'
-   2) SUBMIT_WEBHOOK_URL : 실제 접수 연결 주소.
-      Google Apps Script 웹앱 URL(→ Google Sheets 저장) 또는 이메일 webhook URL을
-      넣으면 그때부터 실제 전송이 켜집니다. 지금은 비어 있어 '시안 모드'로 동작하며
-      어떤 네트워크 요청도 보내지 않습니다.
-      연결 예시(주석 해제 후 사용):
-        fetch(SUBMIT_WEBHOOK_URL, {
-          method: 'POST', mode: 'no-cors',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify(payload)
-        });
-   ========================================================================= */
-const BANK_INFO = '농협 352-0861-7027-33 (예금주: 추성한)';
-const CONTACT_EMAIL = 'cc151012@gmail.com';
-const SUBMIT_WEBHOOK_URL = '';
-
-/* 요금제 데이터 (토스모바일 ?lid=409 실측 · 정액형 8종만. 종량제 2종 제외) */
-const PLANS = {
-  /* 1+1개월 혜택 2종 (2개월 합계금액 = 1개월 요금) */
-  '383': { key: '383', code: '383', planName: '마이LTE선불로켓', planCd: 'LPZ0010135', amount: 38300, monthly: 19150, kind: 'plusOne', period: '2개월', benefit: '1+1 (1개월 내면 1개월 더)', label: '383 · 마이LTE선불로켓' },
-  '363': { key: '363', code: '363', planName: '마이LTE선불슬림', planCd: 'LPZ0010038', amount: 36300, monthly: 18150, kind: 'plusOne', period: '2개월', benefit: '1+1 (1개월 내면 1개월 더)', label: '363 · 마이LTE선불슬림' },
-  /* 6개월 선납 — 마이LTE선불로켓 6개월분 일시납 (정상 229,800원 → 54,800원 할인) */
-  '383-6m': { key: '383-6m', code: '383', planName: '마이LTE선불로켓 (6개월 선납)', planCd: 'LPZ0010135', amount: 175000, monthly: 29166, kind: 'prepaid6m', period: '6개월', benefit: '6개월 선납 (정상 229,800원 → 54,800원 할인)', label: '383 · 6개월 선납 (마이LTE선불로켓)' },
-  /* 정액형 1개월 기본 6종 */
-  'lite':    { key: 'lite',    code: '', planName: '마이LTE선불라이트',   planCd: 'LPZ0010107', amount: 29700, kind: 'regular', period: '1개월', benefit: '정액형 1개월 기본', label: '마이LTE선불라이트' },
-  '15g':     { key: '15g',     code: '', planName: '마이LTE선불15G+',     planCd: 'LPZ0002463', amount: 39000, kind: 'regular', period: '1개월', benefit: '정액형 1개월 기본', label: '마이LTE선불15G+' },
-  '5g20':    { key: '5g20',    code: '', planName: '토스5G선불 20GB+',    planCd: 'LPZ1007571', amount: 46200, kind: 'regular', period: '1개월', benefit: '정액형 1개월 기본', label: '토스5G선불 20GB+' },
-  '11g':     { key: '11g',     code: '', planName: '마이LTE선불11G',      planCd: 'LPZ0010039', amount: 50600, kind: 'regular', period: '1개월', benefit: '정액형 1개월 기본', label: '마이LTE선불11G' },
-  '11gplus': { key: '11gplus', code: '', planName: '마이LTE선불11G+',     planCd: 'LPZ0002446', amount: 55000, kind: 'regular', period: '1개월', benefit: '정액형 1개월 기본', label: '마이LTE선불11G+' },
-  'daily5g': { key: 'daily5g', code: '', planName: '마이정액선불매일5G+',  planCd: 'LPZ0002494', amount: 66000, kind: 'regular', period: '1개월', benefit: '정액형 1개월 기본', label: '마이정액선불매일5G+' }
-};
-
-const won = function (n) { return n.toLocaleString('ko-KR') + '원'; };
-const $  = function (sel, root) { return (root || document).querySelector(sel); };
-const $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
-const planLabel = function (plan) { return plan.label; };
-const planBenefit = function (plan) { return plan.benefit; };
-const planBenefitLabel = function (plan) {
-  if (plan.kind === 'plusOne') return '2개월 혜택';
-  if (plan.kind === 'prepaid6m') return '할인 혜택';
-  return '적용 요금';
-};
-const planMonthlyNote = function (plan) {
-  if (plan.kind === 'plusOne') return '월 ' + plan.monthly.toLocaleString('ko-KR') + '원 꼴';
-  if (plan.kind === 'prepaid6m') return plan.period + ' 기준 · 월 ' + plan.monthly.toLocaleString('ko-KR') + '원 꼴';
-  return '1개월 기준 · VAT 포함';
-};
-const planTotalText = function (plan) {
-  if (plan.kind === 'plusOne') return won(plan.amount) + ' (월 ' + plan.monthly.toLocaleString('ko-KR') + '원 꼴)';
-  if (plan.kind === 'prepaid6m') return plan.period + ' ' + won(plan.amount) + ' (월 ' + plan.monthly.toLocaleString('ko-KR') + '원 꼴)';
-  return won(plan.amount) + ' (1개월 기준)';
-};
-
-let selectedPlan = '383';
-
-/* ---------- 입금 계좌 자리표시자 ---------- */
-$$('[data-bank-info]').forEach(function (el) { el.textContent = BANK_INFO; });
-
-/* ---------- 요금제 선택 (요금제 카드 + 폼 세그먼트 + 셀렉트 동기화) ---------- */
-const sumPriceEl = $('#sum-price');
-const planSelect = $('#f-plan');
-
-function applyPlan(code, opts) {
-  if (!PLANS[code]) return;
-  const changed = selectedPlan !== code;
-  selectedPlan = code;
-  const plan = PLANS[code];
-
-  $$('.plan-card').forEach(function (card) {
-    const on = card.dataset.plan === code;
-    card.classList.toggle('is-selected', on);
-    card.setAttribute('aria-checked', on ? 'true' : 'false');
-  });
-  $$('.seg-btn').forEach(function (btn) {
-    const on = btn.dataset.plan === code;
-    btn.classList.toggle('is-selected', on);
-    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
-  });
-  if (planSelect) {
-    planSelect.value = plan.kind === 'regular' ? plan.key : '';
-    planSelect.classList.toggle('is-picked', plan.kind === 'regular');
-  }
-
-  $('#sum-plan').textContent = planLabel(plan);
-  $('#sum-benefit-label').textContent = planBenefitLabel(plan);
-  $('#sum-benefit').textContent = planBenefit(plan);
-  sumPriceEl.textContent = won(plan.amount);
-  $('#sum-monthly').textContent = planMonthlyNote(plan);
-
-  if (changed && !(opts && opts.silent)) {
-    sumPriceEl.classList.remove('pop');
-    void sumPriceEl.offsetWidth;
-    sumPriceEl.classList.add('pop');
-  }
-}
-
-$$('.plan-card, .seg-btn').forEach(function (el) {
-  el.addEventListener('click', function () { applyPlan(el.dataset.plan); });
-});
-
-if (planSelect) {
-  planSelect.addEventListener('change', function () {
-    if (planSelect.value) applyPlan(planSelect.value);
-  });
-}
-
-/* 요금제 카드 키보드(방향키) 이동 — 모든 카드가 항상 보임 */
-const planCards = $$('.plan-card');
-planCards.forEach(function (card) {
-  card.addEventListener('keydown', function (e) {
-    const idx = planCards.indexOf(card);
-    let next = -1;
-    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = (idx + 1) % planCards.length;
-    if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = (idx - 1 + planCards.length) % planCards.length;
-    if (next >= 0) {
-      e.preventDefault();
-      planCards[next].focus();
-      applyPlan(planCards[next].dataset.plan);
-    }
-  });
-});
-
-/* ---------- 인라인 폼 열기/스크롤 (팝업 없음) ---------- */
-const openBtn = $('#open-usim-form');
-const usimSection = $('#usim-section');
-const usimForm = $('#usim-form');
-const formEl = $('#usim-form-el');
-const confirmCard = $('#confirm-card');
-
-function prefersReduced() {
-  return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-}
-function scrollToSection() {
-  usimSection.scrollIntoView({ behavior: prefersReduced() ? 'auto' : 'smooth', block: 'start' });
-}
-function replayReveal(el) {
-  el.classList.remove('is-revealing');
-  void el.offsetWidth;
-  el.classList.add('is-revealing');
-}
-
-$$('[aria-controls="usim-form"]').forEach(function (btn) {
-  btn.addEventListener('click', function () {
-    if (usimForm.hidden) {
-      usimForm.hidden = false;
-      replayReveal(usimForm);
-      $$('[aria-controls="usim-form"]').forEach(function (b) { b.setAttribute('aria-expanded', 'true'); });
-    }
-    scrollToSection();
-  });
-});
-
-/* ---------- 입력 필드 & 검증 ---------- */
-const fields = {
-  name:  { input: $('#f-name'),  err: $('#err-name'),  wrap: $('#field-name') },
-  phone: { input: $('#f-phone'), err: $('#err-phone'), wrap: $('#field-phone') },
-  usim:  { input: $('#f-usim'),  err: $('#err-usim'),  wrap: $('#field-usim') }
-};
-
-function setError(key, msg) {
-  const f = fields[key];
-  f.err.textContent = msg || '';
-  f.err.hidden = !msg;
-  f.wrap.classList.toggle('has-error', !!msg);
-  f.input.setAttribute('aria-invalid', msg ? 'true' : 'false');
-}
-
-/* 연락처 자동 하이픈 */
-fields.phone.input.addEventListener('input', function () {
-  const d = fields.phone.input.value.replace(/\D/g, '').slice(0, 11);
-  let out = d;
-  if (d.length > 7) {
-    out = d.slice(0, 3) + '-' + d.slice(3, d.length - 4) + '-' + d.slice(d.length - 4);
-  } else if (d.length > 3) {
-    out = d.slice(0, 3) + '-' + d.slice(3);
-  }
-  fields.phone.input.value = out;
-  if (fields.phone.wrap.classList.contains('has-error')) setError('phone', '');
-});
-
-fields.name.input.addEventListener('input', function () {
-  if (fields.name.wrap.classList.contains('has-error')) setError('name', '');
-});
-fields.usim.input.addEventListener('input', function () {
-  if (fields.usim.wrap.classList.contains('has-error')) setError('usim', '');
-});
-
-function validate() {
-  const errs = {};
-  const name = fields.name.input.value.trim();
-  const phoneDigits = fields.phone.input.value.replace(/\D/g, '');
-  const usimRaw = fields.usim.input.value.replace(/[\s-]/g, '');
-
-  if (!name) errs.name = '이름을 입력해 주세요.';
-  else if (name.length < 2) errs.name = '이름을 정확히 입력해 주세요.';
-
-  if (!phoneDigits) errs.phone = '연락처를 입력해 주세요.';
-  else if (!/^01[016789]\d{7,8}$/.test(phoneDigits)) errs.phone = '010으로 시작하는 휴대폰 번호를 입력해 주세요.';
-
-  if (!usimRaw) errs.usim = '유심번호를 입력해 주세요. (택배 수령 시 ‘수령완료’)';
-  else if (!/^\d{6,20}$/.test(usimRaw) && !/(수령|받았어요)/.test(usimRaw)) errs.usim = '유심 뒷면의 숫자 번호를 다시 확인해 주세요. (택배 수령 시 ‘수령완료’)';
-
-  ['name', 'phone', 'usim'].forEach(function (k) { setError(k, errs[k] || ''); });
-  return errs;
-}
-
-/* ---------- 접수(시안 모드) ---------- */
-formEl.addEventListener('submit', function (e) {
-  e.preventDefault();
-
-  const errs = validate();
-  const keys = Object.keys(errs);
-  if (keys.length) {
-    fields[keys[0]].input.focus();
-    return;
-  }
-
-  const plan = PLANS[selectedPlan];
-  const name = fields.name.input.value.trim();
-  const phone = fields.phone.input.value.trim();
-  const usim = fields.usim.input.value.replace(/[\s-]/g, '');
-
-  /* 실제 연결 시 전송할 데이터 (SUBMIT_WEBHOOK_URL 연결용) */
-  const payload = {
-    planKey: plan.key,
-    planCode: plan.code || plan.planCd,
-    planCd: plan.planCd,
-    planName: plan.planName,
-    benefit: planBenefit(plan),
-    amount: plan.amount,
-    period: plan.period,
-    name: name,
-    phone: phone,
-    usimNumber: usim,
-    depositor: name,
-    bankInfo: BANK_INFO,
-    submittedAt: new Date().toISOString()
-  };
-
-  const rows = [
-    ['요금제', planLabel(plan)],
-    [planBenefitLabel(plan), planBenefit(plan)],
-    ['결제 금액', planTotalText(plan)],
-    ['이름 (개통자)', name],
-    ['연락처', phone],
-    ['유심번호', usim],
-    ['입금자명', name],
-    ['입금 계좌', BANK_INFO]
-  ];
-
-  const list = $('#confirm-list');
-  list.textContent = '';
-  rows.forEach(function (row) {
-    const wrap = document.createElement('div');
-    wrap.className = 'confirm-row';
-    const dt = document.createElement('dt');
-    dt.textContent = row[0];
-    const dd = document.createElement('dd');
-    dd.textContent = row[1];
-    wrap.append(dt, dd);
-    list.append(wrap);
-  });
-
-  /* 메일로 접수 보내기 링크 동적 생성 */
-  const mailBtn = $('#mailto-btn');
-  if (mailBtn) {
-    const subj = '[전국선불폰 접수] ' + planLabel(plan) + ' / ' + name;
-    const bodyLines = rows.map(function (r) { return r[0] + ': ' + r[1]; }).join('\n');
-    mailBtn.href = 'mailto:' + CONTACT_EMAIL
-      + '?subject=' + encodeURIComponent(subj)
-      + '&body=' + encodeURIComponent(bodyLines);
-  }
-
-  /* 웹훅(Google Sheets 등) 추가 연결 시 사용 */
-  if (SUBMIT_WEBHOOK_URL) {
-    /* 연결 예시 — 주석 해제 후 사용
-    fetch(SUBMIT_WEBHOOK_URL, {
-      method: 'POST', mode: 'no-cors',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify(payload)
-    });
-    */
-  }
-  window.__lastPayload = payload; /* QA 확인용 (전송 아님) */
-
-  formEl.hidden = true;
-  confirmCard.hidden = false;
-  replayReveal(confirmCard);
-  confirmCard.focus({ preventScroll: true });
-  scrollToSection();
-});
-
-$('#edit-btn').addEventListener('click', function () {
-  confirmCard.hidden = true;
-  formEl.hidden = false;
-  replayReveal(usimForm);
-  scrollToSection();
-});
-
-/* ---------- 초기 상태 ---------- */
-applyPlan('383', { silent: true });
-</script>
 </body>
 </html>
