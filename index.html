@@ -635,8 +635,9 @@ button, input { font-family: inherit; }
 .guide-strip::-webkit-scrollbar-thumb { background: #CBD3DC; border-radius: 999px; }
 .guide-strip::-webkit-scrollbar-track { background: transparent; }
 .guide-strip:focus-visible { outline: 3px solid rgba(49, 130, 246, 0.4); outline-offset: 2px; border-radius: 12px; }
+/* 모바일: 카드를 88% 폭으로 크게 — 오른쪽에 다음 카드가 살짝 보여 밀어 넘길 수 있어요 */
 .guide-item {
-  flex: 0 0 200px;
+  flex: 0 0 88%;
   min-width: 0;
   margin: 0;
   scroll-snap-align: start;
@@ -644,28 +645,57 @@ button, input { font-family: inherit; }
 .guide-badge {
   display: inline-flex;
   align-items: center;
-  padding: 4px 9px;
-  margin-bottom: 7px;
+  padding: 6px 12px;
+  margin-bottom: 8px;
   border-radius: 999px;
   background: var(--blue-soft);
   color: var(--blue-strong);
-  font-size: 12px;
-  font-weight: 700;
+  font-size: 14px;
+  font-weight: 800;
   letter-spacing: -0.01em;
   line-height: 1.3;
   white-space: nowrap;
 }
 .guide-shot {
-  border-radius: 14px;
+  -webkit-appearance: none;
+  appearance: none;
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border-radius: 16px;
   overflow: hidden;
-  border: 1px solid var(--line);
+  border: 1px solid #D5DCE5;
   background: #FFFFFF;
-  box-shadow: 0 2px 10px rgba(17, 24, 39, 0.06);
+  box-shadow: 0 4px 16px rgba(17, 24, 39, 0.08);
+  cursor: zoom-in;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.12s ease, border-color 0.16s ease, box-shadow 0.16s ease;
 }
+.guide-shot:hover { border-color: #B9D7FF; }
+.guide-shot:active { transform: scale(0.985); }
+.guide-shot:focus-visible { outline: 3px solid rgba(49, 130, 246, 0.4); outline-offset: 2px; }
 .guide-shot img {
   display: block;
   width: 100%;
   height: auto;
+  pointer-events: none;
+}
+.guide-expand {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 9px;
+  border-radius: 8px;
+  background: rgba(17, 24, 39, 0.74);
+  color: #FFFFFF;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  pointer-events: none;
 }
 .guide-caption {
   margin: 2px 2px 0;
@@ -673,6 +703,108 @@ button, input { font-family: inherit; }
   font-weight: 500;
   color: var(--ink-3);
   text-align: center;
+}
+
+/* ---------- Guide tap-to-zoom viewer (실제 신청 화면 크게 보기) ---------- */
+html.viewer-open, html.viewer-open body { overflow: hidden; }
+.guide-viewer[hidden] { display: none; }
+.guide-viewer {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  background: rgba(15, 23, 42, 0.86);
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+  overscroll-behavior: contain;
+}
+.guide-viewer-stage {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  touch-action: pan-x pan-y pinch-zoom;
+  scrollbar-width: none;
+}
+.guide-viewer-stage::-webkit-scrollbar { display: none; }
+.guide-viewer-img {
+  display: block;
+  flex: 0 0 auto;
+  width: 100%;
+  max-width: 1280px;
+  height: auto;
+  margin: auto;
+  border-radius: 12px;
+  background: #FFFFFF;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+  cursor: zoom-in;
+  touch-action: pinch-zoom;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.guide-viewer.is-zoomed .guide-viewer-img {
+  width: 235vw;
+  max-width: 1800px;
+  border-radius: 8px;
+  cursor: zoom-out;
+}
+.guide-viewer-close {
+  position: fixed;
+  top: 10px;
+  right: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.16);
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 28px;
+  font-weight: 400;
+  line-height: 1;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.guide-viewer-close:hover { background: rgba(255, 255, 255, 0.26); }
+.guide-viewer-close:focus-visible { outline: 3px solid rgba(255, 255, 255, 0.7); outline-offset: 2px; }
+.guide-viewer-cap {
+  position: fixed;
+  top: 18px;
+  left: 16px;
+  right: 66px;
+  margin: 0;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.4;
+  color: #FFFFFF;
+  text-align: left;
+  pointer-events: none;
+}
+.guide-viewer-hint {
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  bottom: 14px;
+  margin: 0;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.72);
+  text-align: center;
+  pointer-events: none;
 }
 
 /* ---------- Required items ---------- */
@@ -786,7 +918,9 @@ button, input { font-family: inherit; }
   .plan-card { padding: 22px 20px; }
   .plan-group-head h3 { font-size: 17px; }
   .plan-group-head-sub { margin-top: 30px; }
-  .guide-item { flex-basis: 184px; }
+  .guide-item { flex-basis: 300px; }
+  .guide-badge { font-size: 13px; padding: 5px 11px; }
+  .guide-shot { border-radius: 18px; }
   .plan-card.is-featured .plan-body {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
@@ -1099,30 +1233,48 @@ button, input { font-family: inherit; }
         <div class="guide-strip" role="list" tabindex="0" aria-label="실제 신청 화면 6단계 미리보기 (옆으로 밀기)">
           <figure class="guide-item" role="listitem">
             <span class="guide-badge">① 약관동의</span>
-            <div class="guide-shot"><img src="guide/01-agree.png" alt="토스모바일 신청 1단계 약관동의 화면" width="1280" height="630" loading="lazy" decoding="async"></div>
+            <button type="button" class="guide-shot" data-guide-src="guide/01-agree.png" data-guide-cap="① 약관동의" data-guide-alt="토스모바일 신청 1단계 약관동의 화면" aria-label="① 약관동의 화면 크게 보기">
+              <img src="guide/01-agree.png" alt="토스모바일 신청 1단계 약관동의 화면" width="1280" height="630" loading="lazy" decoding="async">
+              <span class="guide-expand" aria-hidden="true">크게 보기</span>
+            </button>
           </figure>
           <figure class="guide-item" role="listitem">
             <span class="guide-badge">② 본인정보·신분증</span>
-            <div class="guide-shot"><img src="guide/02-idauth.png" alt="토스모바일 신청 2단계 본인정보·신분증 입력 화면" width="1280" height="630" loading="lazy" decoding="async"></div>
+            <button type="button" class="guide-shot" data-guide-src="guide/02-idauth.png" data-guide-cap="② 본인정보·신분증" data-guide-alt="토스모바일 신청 2단계 본인정보·신분증 입력 화면" aria-label="② 본인정보·신분증 화면 크게 보기">
+              <img src="guide/02-idauth.png" alt="토스모바일 신청 2단계 본인정보·신분증 입력 화면" width="1280" height="630" loading="lazy" decoding="async">
+              <span class="guide-expand" aria-hidden="true">크게 보기</span>
+            </button>
           </figure>
           <figure class="guide-item" role="listitem">
             <span class="guide-badge">③ 간편인증 8종</span>
-            <div class="guide-shot"><img src="guide/03-kssa.png" alt="토스모바일 신청 3단계 간편인증 8종 선택 화면" width="1280" height="630" loading="lazy" decoding="async"></div>
+            <button type="button" class="guide-shot" data-guide-src="guide/03-kssa.png" data-guide-cap="③ 간편인증 8종" data-guide-alt="토스모바일 신청 3단계 간편인증 8종 선택 화면" aria-label="③ 간편인증 8종 화면 크게 보기">
+              <img src="guide/03-kssa.png" alt="토스모바일 신청 3단계 간편인증 8종 선택 화면" width="1280" height="630" loading="lazy" decoding="async">
+              <span class="guide-expand" aria-hidden="true">크게 보기</span>
+            </button>
           </figure>
           <figure class="guide-item" role="listitem">
             <span class="guide-badge">④ 배송지 주소 입력</span>
-            <div class="guide-shot"><img src="guide/04-address.png" alt="토스모바일 신청 4단계 가입 고객정보·배송지 주소 입력 화면" width="1280" height="630" loading="lazy" decoding="async"></div>
+            <button type="button" class="guide-shot" data-guide-src="guide/04-address.png" data-guide-cap="④ 배송지 주소 입력" data-guide-alt="토스모바일 신청 4단계 가입 고객정보·배송지 주소 입력 화면" aria-label="④ 배송지 주소 입력 화면 크게 보기">
+              <img src="guide/04-address.png" alt="토스모바일 신청 4단계 가입 고객정보·배송지 주소 입력 화면" width="1280" height="630" loading="lazy" decoding="async">
+              <span class="guide-expand" aria-hidden="true">크게 보기</span>
+            </button>
           </figure>
           <figure class="guide-item" role="listitem">
             <span class="guide-badge">⑤ 휴대폰 정보</span>
-            <div class="guide-shot"><img src="guide/05-mobile.png" alt="토스모바일 신청 5단계 휴대폰 개통정보 입력 화면" width="1280" height="630" loading="lazy" decoding="async"></div>
+            <button type="button" class="guide-shot" data-guide-src="guide/05-mobile.png" data-guide-cap="⑤ 휴대폰 정보" data-guide-alt="토스모바일 신청 5단계 휴대폰 개통정보 입력 화면" aria-label="⑤ 휴대폰 정보 화면 크게 보기">
+              <img src="guide/05-mobile.png" alt="토스모바일 신청 5단계 휴대폰 개통정보 입력 화면" width="1280" height="630" loading="lazy" decoding="async">
+              <span class="guide-expand" aria-hidden="true">크게 보기</span>
+            </button>
           </figure>
           <figure class="guide-item" role="listitem">
             <span class="guide-badge">⑥ 자동충전 선택</span>
-            <div class="guide-shot"><img src="guide/06-payment.png" alt="토스모바일 신청 6단계 자동충전 선택·가입신청 화면" width="1280" height="630" loading="lazy" decoding="async"></div>
+            <button type="button" class="guide-shot" data-guide-src="guide/06-payment.png" data-guide-cap="⑥ 자동충전 선택" data-guide-alt="토스모바일 신청 6단계 자동충전 선택·가입신청 화면" aria-label="⑥ 자동충전 선택 화면 크게 보기">
+              <img src="guide/06-payment.png" alt="토스모바일 신청 6단계 자동충전 선택·가입신청 화면" width="1280" height="630" loading="lazy" decoding="async">
+              <span class="guide-expand" aria-hidden="true">크게 보기</span>
+            </button>
           </figure>
         </div>
-        <p class="guide-caption">옆으로 밀어 신청 화면을 미리 보세요 →</p>
+        <p class="guide-caption">옆으로 밀어 미리 보기 · 사진을 누르면 크게 볼 수 있어요</p>
       </div>
     </section>
 
@@ -1166,5 +1318,70 @@ button, input { font-family: inherit; }
 
 </div>
 
+<!-- ============ 6. TAP-TO-ZOOM VIEWER (실제 신청 화면 크게 보기) ============ -->
+<div class="guide-viewer" id="guide-viewer" hidden role="dialog" aria-modal="true" aria-labelledby="guide-viewer-cap">
+  <p class="guide-viewer-cap" id="guide-viewer-cap"></p>
+  <div class="guide-viewer-stage" id="guide-viewer-stage">
+    <img class="guide-viewer-img" id="guide-viewer-img" src="guide/01-agree.png" alt="" width="1280" height="630" draggable="false">
+  </div>
+  <button type="button" class="guide-viewer-close" id="guide-viewer-close" aria-label="크게 보기 닫기">×</button>
+  <p class="guide-viewer-hint">사진을 누르면 확대 · 바깥을 누르거나 × 로 닫기</p>
+</div>
+
+<script>
+(function () {
+  var viewer = document.getElementById('guide-viewer');
+  var stage = document.getElementById('guide-viewer-stage');
+  var img = document.getElementById('guide-viewer-img');
+  var cap = document.getElementById('guide-viewer-cap');
+  var closeBtn = document.getElementById('guide-viewer-close');
+  var lastFocus = null;
+
+  function setZoom(on) {
+    viewer.classList.toggle('is-zoomed', on);
+    if (on) {
+      window.requestAnimationFrame(function () {
+        stage.scrollLeft = Math.max(0, (stage.scrollWidth - stage.clientWidth) / 2);
+        stage.scrollTop = Math.max(0, (stage.scrollHeight - stage.clientHeight) / 2);
+      });
+    }
+  }
+
+  function open(btn) {
+    lastFocus = btn;
+    img.src = btn.getAttribute('data-guide-src');
+    img.alt = btn.getAttribute('data-guide-alt') || '';
+    cap.textContent = btn.getAttribute('data-guide-cap') || '';
+    viewer.hidden = false;
+    document.documentElement.classList.add('viewer-open');
+    setZoom(false);
+    stage.scrollLeft = 0;
+    stage.scrollTop = 0;
+    closeBtn.focus({ preventScroll: true });
+  }
+
+  function close() {
+    if (viewer.hidden) return;
+    viewer.hidden = true;
+    viewer.classList.remove('is-zoomed');
+    document.documentElement.classList.remove('viewer-open');
+    if (lastFocus) lastFocus.focus({ preventScroll: true });
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('.guide-shot'), function (btn) {
+    btn.addEventListener('click', function () { open(btn); });
+  });
+  closeBtn.addEventListener('click', close);
+  viewer.addEventListener('click', function (e) {
+    if (e.target === viewer || e.target === stage) close();
+  });
+  img.addEventListener('click', function () {
+    setZoom(!viewer.classList.contains('is-zoomed'));
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') close();
+  });
+})();
+</script>
 </body>
 </html>
