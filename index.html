@@ -3,24 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>전국 선불폰 비대면 개통 | 선불유심 셀프개통·번호이동 · 383 2개월 38,300원</title>
+<title>토스모바일 선불 가입 | 선불폰 유심비 0원·1개월 내면 1개월 더 · 383 2개월 38,300원</title>
 <meta name="description" content="토스모바일 LG U+망 전국 선불폰 비대면 개통. 383 2개월 특가 38,300원(월 19,150원 꼴), 선불폰 6개월 선납 175,000원. 선불유심 택배 배송·선불폰 번호이동·선불폰 셀프개통. 기본 10.3GB 소진 후 최대 3Mbps 선불폰 무제한 요금제, 통신요금 미납 선불폰, 편의점 선불유심.">
 <meta name="keywords" content="선불폰, 선불유심, 선불폰 비대면 개통, 선불폰 셀프개통, 선불폰 번호이동, 편의점 선불유심, 선불폰 6개월 선납, 선불폰 무제한 요금제, 통신요금 미납 선불폰">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://cc151012.github.io/prepaid-kr/">
 <meta name="theme-color" content="#F2F4F6">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:site_name" content="전국 선불폰">
-<meta property="og:title" content="전국 선불폰 비대면 개통 | 383 2개월 38,300원 · 6개월 175,000원">
+<meta property="og:site_name" content="토스모바일 선불 가입">
+<meta property="og:title" content="토스모바일 선불 가입 | 383 2개월 38,300원 · 6개월 175,000원">
 <meta property="og:description" content="LG U+망 기본 10.3GB 소진 후 최대 3Mbps. 유심비·배송비 0원, 2개월 특가 38,300원 · 6개월 특가 175,000원. 토스모바일 공식 신청서로 전국 비대면 셀프개통.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://cc151012.github.io/prepaid-kr/">
 <meta property="og:image" content="https://cc151012.github.io/prepaid-kr/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="전국 선불폰 383 2개월 특가 38,300원 · 6개월 특가 175,000원">
+<meta property="og:image:alt" content="토스모바일 선불 가입 383 2개월 특가 38,300원 · 6개월 특가 175,000원">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="전국 선불폰 비대면 개통 | 383 2개월 38,300원">
+<meta name="twitter:title" content="토스모바일 선불 가입 | 383 2개월 38,300원">
 <meta name="twitter:description" content="LG U+망 기본 10.3GB 소진 후 최대 3Mbps · 유심비·배송비 0원 · 6개월 특가 175,000원">
 <meta name="twitter:image" content="https://cc151012.github.io/prepaid-kr/og-image.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%233182F6'/%3E%3Ccircle cx='32' cy='32' r='12' fill='white'/%3E%3C/svg%3E">
@@ -48,7 +48,7 @@
    "@type": "WebSite",
    "@id": "https://cc151012.github.io/prepaid-kr/#website",
    "url": "https://cc151012.github.io/prepaid-kr/",
-   "name": "전국 선불폰",
+   "name": "토스모바일 선불 가입",
    "inLanguage": "ko-KR",
    "publisher": {
     "@id": "https://cc151012.github.io/prepaid-kr/#org"
@@ -57,7 +57,7 @@
   {
    "@type": "OfferCatalog",
    "@id": "https://cc151012.github.io/prepaid-kr/#offers",
-   "name": "전국 선불폰 요금제 (토스모바일 LG U+망)",
+   "name": "토스모바일 선불 가입 요금제 (LG U+망)",
    "url": "https://cc151012.github.io/prepaid-kr/",
    "itemListElement": [
     {
@@ -313,6 +313,8 @@ button, input { font-family: inherit; }
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  flex: 0 0 auto;
+  white-space: nowrap;
   font-size: 15px;
   font-weight: 700;
   letter-spacing: -0.02em;
@@ -326,6 +328,8 @@ button, input { font-family: inherit; }
   box-shadow: 0 0 0 4px rgba(49, 130, 246, 0.14);
 }
 .topbar-tag {
+  flex: 0 0 auto;
+  white-space: nowrap;
   font-size: 12.5px;
   font-weight: 600;
   color: var(--ink-4);
@@ -961,7 +965,9 @@ button, input { font-family: inherit; }
 @media (min-width: 768px) {
   .guide-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 20px; row-gap: 26px; }
 }
-/* ---------- 신분증·안면인증 추가 화면 (내국인 · ⑦~⑪) ---------- */
+/* ① 고객 동의(약관동의) = 단독 1열 전체폭 (모바일·데스크톱 동일) */
+.guide-grid.guide-grid-single { grid-template-columns: minmax(0, 1fr); }
+/* ---------- 신분증·얼굴(안면)인증 화면 (내국인 · ②~⑥) ---------- */
 .guide-subhead {
   display: flex;
   flex-direction: column;
@@ -1596,7 +1602,7 @@ html.viewer-open, html.viewer-open body { overflow: hidden; }
 <div class="wrap">
 
   <header class="topbar">
-    <span class="brand"><span class="brand-dot" aria-hidden="true"></span>전국 선불폰</span>
+    <span class="brand"><span class="brand-dot" aria-hidden="true"></span>토스모바일 선불 가입</span>
     <span class="topbar-tag">정액형 8종</span>
   </header>
 
@@ -1607,7 +1613,7 @@ html.viewer-open, html.viewer-open body { overflow: hidden; }
       <div class="hero-grid">
 
         <div class="hero-copy">
-          <span class="badge">전국 비대면 선불폰</span>
+          <span class="badge">선불폰 가입</span>
           <h1 class="hero-title" id="hero-title">유심비 0원 ·<br>1개월 내면 1개월 더</h1>
           <p class="hero-sub">월 19,150원 꼴로 10.3GB + 3Mbps 무제한</p>
           <p class="highlight-pill">2개월 합계 38,300원 (유심비·배송비 0원)</p>
@@ -1869,59 +1875,6 @@ html.viewer-open, html.viewer-open body { overflow: hidden; }
       </div>
     </section>
 
-    <!-- ============ 2-B-2. 운영 주체와 신뢰 정보 (v8 #3) ============ -->
-    <section class="section" id="trust" aria-labelledby="trust-title">
-      <div class="card trust-card">
-        <div class="guide-head">
-          <h2 id="trust-title">운영 주체와 신뢰 정보</h2>
-          <p class="guide-sub">실제 사업자·오프라인 매장이 토스모바일 공식 신청서로 접수해요</p>
-        </div>
-
-        <div class="trust-grid">
-          <article class="trust-tile">
-            <span class="trust-tag">사업자·매장</span>
-            <h3>실제 오프라인 매장이 운영합니다</h3>
-            <p>대구 달성군 논공읍에서 휴대폰 매장 월드폰을 운영하는 에이치(H)무역이 접수해요. 신청서는 토스모바일 공식 가입신청서(에이치무역 LG U+ 망 가입신청서)로 연결돼요.</p>
-            <dl class="trust-dl">
-              <div><dt>상호</dt><dd>월드폰 (에이치(H)무역)</dd></div>
-              <div><dt>대표자</dt><dd>추성한</dd></div>
-              <div><dt>사업자등록번호</dt><dd>154-19-00920</dd></div>
-              <div><dt>통신판매업 신고번호</dt><dd>2023-대구달성-0990</dd></div>
-              <div><dt>사전승낙 판매점 번호</dt><dd>PRE0000178526</dd></div>
-              <div><dt>주소</dt><dd>대구광역시 달성군 논공읍 논공중앙로28길 17 (42985)</dd></div>
-              <div><dt>매장 영업시간</dt><dd>매일 10:00–20:00</dd></div>
-            </dl>
-          </article>
-
-          <article class="trust-tile">
-            <span class="trust-tag">공식 신청서</span>
-            <h3>안전한 공식 본인인증·신청서</h3>
-            <p>개인정보는 이 페이지가 아닌 토스모바일 공식 신청서(online.tossmobile.co.kr · ?lid=409)에서만 입력해요. 본인인증은 KG이니시스 KSSA 간편인증 8종(토스·KB국민·삼성패스·네이버·PASS·PAYCO·신한·카카오톡)을 본인 명의 인증서로만 사용하며, 내국인 비대면 개통 시 신분증 촬영·얼굴(안면)인증이 진행돼요.</p>
-          </article>
-
-          <article class="trust-tile">
-            <span class="trust-tag">배송·개통</span>
-            <h3>유심 배송부터 개통까지 안내해요</h3>
-            <p>신청서에 배송지 주소를 입력하면 유심을 택배로 받아요. 휴대폰 모델명·일련번호를 입력해 접수되면 확인 후 순차 개통되고, 유심 수령 완료만 알려 주시면 바로 개통을 진행해요.</p>
-            <p class="trust-mini">토스모바일 개통실 운영: 월~금 10:00–20:00 / 토·일·공휴일 10:00–19:00</p>
-          </article>
-
-          <article class="trust-tile">
-            <span class="trust-tag">개인정보</span>
-            <h3>이 페이지는 개인정보를 수집하지 않아요</h3>
-            <p>이 안내 페이지에는 입력 폼이 없고 어떤 개인정보도 저장·전송하지 않아요. 방문 통계도 이름·전화번호·인증정보 없이 유입 경로와 클릭 같은 비식별 이벤트만 집계해요.</p>
-          </article>
-
-          <article class="trust-tile">
-            <span class="trust-tag">환불·충전</span>
-            <h3>충전·환불은 토스모바일 본사 정책 기준</h3>
-            <p>충전 후 14일 이내에는 충전금액만 환불(사용일수 차감 후 본인 명의 계좌)되고, 해지 시에는 환불되지 않아요. 만료일까지 재충전이 없으면 90일 이후 직권해지될 수 있고, 요금제 변경은 개통(변경) 30일 이후 가능해요.</p>
-            <p class="trust-mini">그 외 세부 조건은 신청 전 토스모바일 공식 안내 기준 확인이 필요해요.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
     <!-- ============ 2-C. ACTIVATION STEPS ============ -->
     <section class="section narrow" id="steps" aria-labelledby="steps-title">
       <div class="card steps-card">
@@ -1938,9 +1891,9 @@ html.viewer-open, html.viewer-open body { overflow: hidden; }
           <li>
             <span class="step-num" aria-hidden="true">2</span>
             <div class="step-text">
-              <strong><span class="step-cta">신청하기</span>로 신청서 작성</strong>
-              <p>간편인증 8종 · 신분증·얼굴(안면)인증 · 배송지 입력</p>
-              <p class="step-sub">PASS가 있으면 PASS로, 없으면 브라우저에서 신분증 사진 촬영 + 얼굴(안면)인증 진행</p>
+              <strong><span class="step-cta">신청하기</span> → 고객 동의 → 바로 신분증·얼굴(안면)인증</strong>
+              <p>약관에 동의(고객 동의)하면 바로 PASS 또는 신분증 촬영 + 얼굴(안면)인증으로 넘어가요</p>
+              <p class="step-sub">이어서 간편인증 8종 · 본인정보 · 요금제 · 배송지 · 자동충전을 입력해요</p>
             </div>
           </li>
           <li class="is-key">
@@ -1959,87 +1912,96 @@ html.viewer-open, html.viewer-open body { overflow: hidden; }
       <div class="card guide-card">
         <div class="guide-head">
           <h2 id="guide-title">개통하는 방법</h2>
-          <p class="guide-sub">실제 토스모바일 ?lid=409 신청 화면 순서대로 6단계</p>
+          <p class="guide-sub">실제 토스모바일 ?lid=409 신청 화면 순서 그대로 · ① 고객 동의 → ②~⑥ 신분증·얼굴(안면)인증 → ⑦~⑪ 본인확인·요금제·배송지·결제</p>
         </div>
-        <div class="guide-grid" role="list" aria-label="개통하는 방법 실제 신청 화면 6단계">
+        <div class="guide-grid guide-grid-single" role="list" aria-label="개통하는 방법 실제 신청 화면 1단계 고객 동의(약관동의)">
           <figure class="guide-item" role="listitem">
-            <span class="guide-badge">① 약관동의</span>
-            <button type="button" class="guide-shot" data-guide-src="guide/01-agree.png" data-guide-cap="① 약관동의" data-guide-alt="토스모바일 신청 1단계 약관동의 화면" aria-label="① 약관동의 화면 확대">
-              <img src="guide/01-agree.png" alt="토스모바일 신청 1단계 약관동의 화면" width="1280" height="630" loading="lazy" decoding="async">
-            </button>
-          </figure>
-          <figure class="guide-item" role="listitem">
-            <span class="guide-badge">② 본인정보·신분증</span>
-            <button type="button" class="guide-shot" data-guide-src="guide/02-idauth.png" data-guide-cap="② 본인정보·신분증" data-guide-alt="토스모바일 신청 2단계 본인정보·신분증 입력 화면" aria-label="② 본인정보·신분증 화면 확대">
-              <img src="guide/02-idauth.png" alt="토스모바일 신청 2단계 본인정보·신분증 입력 화면" width="1280" height="630" loading="lazy" decoding="async">
-            </button>
-          </figure>
-          <figure class="guide-item" role="listitem">
-            <span class="guide-badge">③ 간편인증 8종</span>
-            <button type="button" class="guide-shot" data-guide-src="guide/03-kssa.png" data-guide-cap="③ 간편인증 8종" data-guide-alt="토스모바일 신청 3단계 간편인증 8종 선택 화면" aria-label="③ 간편인증 8종 화면 확대">
-              <img src="guide/03-kssa.png" alt="토스모바일 신청 3단계 간편인증 8종 선택 화면" width="1280" height="630" loading="lazy" decoding="async">
-            </button>
-          </figure>
-          <figure class="guide-item" role="listitem">
-            <span class="guide-badge">④ 배송지 주소 입력</span>
-            <button type="button" class="guide-shot" data-guide-src="guide/04-address.png" data-guide-cap="④ 배송지 주소 입력" data-guide-alt="토스모바일 신청 4단계 가입 고객정보·배송지 주소 입력 화면" aria-label="④ 배송지 주소 입력 화면 확대">
-              <img src="guide/04-address.png" alt="토스모바일 신청 4단계 가입 고객정보·배송지 주소 입력 화면" width="1280" height="630" loading="lazy" decoding="async">
-            </button>
-          </figure>
-          <figure class="guide-item" role="listitem">
-            <span class="guide-badge">⑤ 휴대폰 정보</span>
-            <button type="button" class="guide-shot" data-guide-src="guide/05-mobile.png" data-guide-cap="⑤ 휴대폰 정보" data-guide-alt="토스모바일 신청 5단계 휴대폰 개통정보 입력 화면" aria-label="⑤ 휴대폰 정보 화면 확대">
-              <img src="guide/05-mobile.png" alt="토스모바일 신청 5단계 휴대폰 개통정보 입력 화면" width="1280" height="630" loading="lazy" decoding="async">
-            </button>
-          </figure>
-          <figure class="guide-item" role="listitem">
-            <span class="guide-badge">⑥ 자동충전 선택</span>
-            <button type="button" class="guide-shot" data-guide-src="guide/06-payment.png" data-guide-cap="⑥ 자동충전 선택" data-guide-alt="토스모바일 신청 6단계 자동충전 선택·가입신청 화면" aria-label="⑥ 자동충전 선택 화면 확대">
-              <img src="guide/06-payment.png" alt="토스모바일 신청 6단계 자동충전 선택·가입신청 화면" width="1280" height="630" loading="lazy" decoding="async">
+            <span class="guide-badge">① 고객 동의(약관동의)</span>
+            <button type="button" class="guide-shot" data-guide-src="guide/01-agree.png" data-guide-cap="① 고객 동의(약관동의)" data-guide-alt="토스모바일 신청 1단계 고객 동의(약관동의) 화면" aria-label="① 고객 동의(약관동의) 화면 확대">
+              <img src="guide/01-agree.png" alt="토스모바일 신청 1단계 고객 동의(약관동의) 화면" width="1280" height="630" loading="lazy" decoding="async">
             </button>
           </figure>
         </div>
 
         <div class="guide-subblock" id="face-guide">
           <div class="guide-subhead">
-            <h3>신분증·안면인증 추가 화면 (내국인)</h3>
-            <p class="guide-sub">PASS가 있으면 PASS로, 없으면 브라우저에서 신분증 촬영과 얼굴(안면)인증으로 진행해요</p>
+            <h3>②~⑥ 신분증·얼굴(안면)인증 (내국인)</h3>
+            <p class="guide-sub">고객 동의(약관)에 동의하면 바로 이어서 진행해요. PASS가 있으면 PASS로, 없으면 브라우저에서 신분증 촬영과 얼굴(안면)인증으로 진행해요</p>
           </div>
-          <div class="guide-grid" role="list" aria-label="신분증·안면인증 추가 화면 5단계">
+          <div class="guide-grid" role="list" aria-label="신분증·얼굴(안면)인증 화면 5단계 (②~⑥)">
           <figure class="guide-item" role="listitem">
-            <span class="guide-badge">⑦ 신분증·안면인증 시작</span>
-            <button type="button" class="guide-shot" data-guide-src="guide/07-face-start.png" data-guide-cap="⑦ 신분증·안면인증 시작" data-guide-alt="토스모바일 본인확인 신분증·안면인증 시작 화면" data-guide-w="1248" data-guide-h="1695" data-guide-orient="portrait" aria-label="⑦ 신분증·안면인증 시작 화면 확대">
+            <span class="guide-badge">② 신분증·안면인증 시작</span>
+            <button type="button" class="guide-shot" data-guide-src="guide/07-face-start.png" data-guide-cap="② 신분증·안면인증 시작" data-guide-alt="토스모바일 본인확인 신분증·안면인증 시작 화면" data-guide-w="1248" data-guide-h="1695" data-guide-orient="portrait" aria-label="② 신분증·안면인증 시작 화면 확대">
               <img src="guide/07-face-start.png" alt="토스모바일 본인확인 신분증·안면인증 시작 화면 — 모바일 가입(카메라 사용) 선택" width="1248" height="1695" loading="lazy" decoding="async">
             </button>
             <figcaption class="guide-cap">모바일 가입(카메라 사용) 선택 · QR코드 촬영하기</figcaption>
           </figure>
           <figure class="guide-item" role="listitem">
-            <span class="guide-badge">⑧ PASS 앱 실행 또는 브라우저 진행</span>
-            <button type="button" class="guide-shot" data-guide-src="guide/08-pass-or-browser.png" data-guide-cap="⑧ PASS 앱 실행 또는 브라우저 진행" data-guide-alt="신원확인 PASS 앱 실행 또는 브라우저에서 신원확인 선택 화면" data-guide-w="1248" data-guide-h="1695" data-guide-orient="portrait" aria-label="⑧ PASS 앱 실행 또는 브라우저 진행 화면 확대">
+            <span class="guide-badge">③ PASS 앱 실행 또는 브라우저 진행</span>
+            <button type="button" class="guide-shot" data-guide-src="guide/08-pass-or-browser.png" data-guide-cap="③ PASS 앱 실행 또는 브라우저 진행" data-guide-alt="신원확인 PASS 앱 실행 또는 브라우저에서 신원확인 선택 화면" data-guide-w="1248" data-guide-h="1695" data-guide-orient="portrait" aria-label="③ PASS 앱 실행 또는 브라우저 진행 화면 확대">
               <img src="guide/08-pass-or-browser.png" alt="신원확인 PASS 앱 실행 또는 브라우저에서 신원확인 선택 화면" width="1248" height="1695" loading="lazy" decoding="async">
             </button>
             <figcaption class="guide-cap">PASS가 있으면 PASS로, 없으면 하단 [브라우저에서 신원확인]</figcaption>
           </figure>
           <figure class="guide-item" role="listitem">
-            <span class="guide-badge">⑨ 신원확인 방법 선택</span>
-            <button type="button" class="guide-shot" data-guide-src="guide/09-id-method.png" data-guide-cap="⑨ 신원확인 방법 선택" data-guide-alt="신원확인 방법 선택 화면 — 실물신분증 촬영·PASS앱·행안부 모바일 신분증" data-guide-w="1248" data-guide-h="1695" data-guide-orient="portrait" aria-label="⑨ 신원확인 방법 선택 화면 확대">
+            <span class="guide-badge">④ 신원확인 방법 선택</span>
+            <button type="button" class="guide-shot" data-guide-src="guide/09-id-method.png" data-guide-cap="④ 신원확인 방법 선택" data-guide-alt="신원확인 방법 선택 화면 — 실물신분증 촬영·PASS앱·행안부 모바일 신분증" data-guide-w="1248" data-guide-h="1695" data-guide-orient="portrait" aria-label="④ 신원확인 방법 선택 화면 확대">
               <img src="guide/09-id-method.png" alt="신원확인 방법 선택 화면 — 실물신분증 촬영·PASS앱·행안부 모바일 신분증" width="1248" height="1695" loading="lazy" decoding="async">
             </button>
             <figcaption class="guide-cap">실물신분증 촬영 / PASS앱 / 행안부 모바일 신분증</figcaption>
           </figure>
           <figure class="guide-item" role="listitem">
-            <span class="guide-badge">⑩ 실물 신분증 촬영</span>
-            <button type="button" class="guide-shot" data-guide-src="guide/10-id-photo.png" data-guide-cap="⑩ 실물 신분증 촬영" data-guide-alt="실물 신분증 촬영 안내 화면 — 주민등록증 또는 운전면허증" data-guide-w="1248" data-guide-h="1695" data-guide-orient="portrait" aria-label="⑩ 실물 신분증 촬영 화면 확대">
+            <span class="guide-badge">⑤ 실물 신분증 촬영</span>
+            <button type="button" class="guide-shot" data-guide-src="guide/10-id-photo.png" data-guide-cap="⑤ 실물 신분증 촬영" data-guide-alt="실물 신분증 촬영 안내 화면 — 주민등록증 또는 운전면허증" data-guide-w="1248" data-guide-h="1695" data-guide-orient="portrait" aria-label="⑤ 실물 신분증 촬영 화면 확대">
               <img src="guide/10-id-photo.png" alt="실물 신분증 촬영 안내 화면 — 주민등록증 또는 운전면허증" width="1248" height="1695" loading="lazy" decoding="async">
             </button>
             <figcaption class="guide-cap">지갑·케이스에서 꺼낸 주민등록증 또는 운전면허증 · 임시신분증 불가</figcaption>
           </figure>
           <figure class="guide-item" role="listitem">
-            <span class="guide-badge">⑪ 안면인증 유의사항</span>
-            <button type="button" class="guide-shot" data-guide-src="guide/11-face-guide.png" data-guide-cap="⑪ 안면인증 유의사항" data-guide-alt="안면인증 유의사항 화면 — 예시 모델 이미지" data-guide-w="1248" data-guide-h="1695" data-guide-orient="portrait" aria-label="⑪ 안면인증 유의사항 화면 확대">
+            <span class="guide-badge">⑥ 안면인증 유의사항</span>
+            <button type="button" class="guide-shot" data-guide-src="guide/11-face-guide.png" data-guide-cap="⑥ 안면인증 유의사항" data-guide-alt="안면인증 유의사항 화면 — 예시 모델 이미지" data-guide-w="1248" data-guide-h="1695" data-guide-orient="portrait" aria-label="⑥ 안면인증 유의사항 화면 확대">
               <img src="guide/11-face-guide.png" alt="안면인증 유의사항 화면 — 예시 모델 이미지" width="1248" height="1695" loading="lazy" decoding="async">
             </button>
             <figcaption class="guide-cap">밝고 정면 촬영 · 선글라스/모자/마스크 금지</figcaption>
+          </figure>
+          </div>
+        </div>
+
+        <div class="guide-subblock" id="guide-after-face">
+          <div class="guide-subhead">
+            <h3>⑦~⑪ 본인확인·요금제·배송지·결제</h3>
+            <p class="guide-sub">신분증·얼굴(안면)인증 다음에 이어서 입력하는 화면이에요</p>
+          </div>
+          <div class="guide-grid" role="list" aria-label="본인확인·요금제·배송지·결제 화면 5단계 (⑦~⑪)">
+          <figure class="guide-item" role="listitem">
+            <span class="guide-badge">⑦ 본인정보·신분증</span>
+            <button type="button" class="guide-shot" data-guide-src="guide/02-idauth.png" data-guide-cap="⑦ 본인정보·신분증" data-guide-alt="토스모바일 신청 7단계 본인정보·신분증 입력 화면" aria-label="⑦ 본인정보·신분증 화면 확대">
+              <img src="guide/02-idauth.png" alt="토스모바일 신청 7단계 본인정보·신분증 입력 화면" width="1280" height="630" loading="lazy" decoding="async">
+            </button>
+          </figure>
+          <figure class="guide-item" role="listitem">
+            <span class="guide-badge">⑧ 간편인증 8종</span>
+            <button type="button" class="guide-shot" data-guide-src="guide/03-kssa.png" data-guide-cap="⑧ 간편인증 8종" data-guide-alt="토스모바일 신청 8단계 간편인증 8종 선택 화면" aria-label="⑧ 간편인증 8종 화면 확대">
+              <img src="guide/03-kssa.png" alt="토스모바일 신청 8단계 간편인증 8종 선택 화면" width="1280" height="630" loading="lazy" decoding="async">
+            </button>
+          </figure>
+          <figure class="guide-item" role="listitem">
+            <span class="guide-badge">⑨ 배송지 주소 입력</span>
+            <button type="button" class="guide-shot" data-guide-src="guide/04-address.png" data-guide-cap="⑨ 배송지 주소 입력" data-guide-alt="토스모바일 신청 9단계 가입 고객정보·배송지 주소 입력 화면" aria-label="⑨ 배송지 주소 입력 화면 확대">
+              <img src="guide/04-address.png" alt="토스모바일 신청 9단계 가입 고객정보·배송지 주소 입력 화면" width="1280" height="630" loading="lazy" decoding="async">
+            </button>
+          </figure>
+          <figure class="guide-item" role="listitem">
+            <span class="guide-badge">⑩ 휴대폰 정보</span>
+            <button type="button" class="guide-shot" data-guide-src="guide/05-mobile.png" data-guide-cap="⑩ 휴대폰 정보" data-guide-alt="토스모바일 신청 10단계 휴대폰 개통정보 입력 화면" aria-label="⑩ 휴대폰 정보 화면 확대">
+              <img src="guide/05-mobile.png" alt="토스모바일 신청 10단계 휴대폰 개통정보 입력 화면" width="1280" height="630" loading="lazy" decoding="async">
+            </button>
+          </figure>
+          <figure class="guide-item" role="listitem">
+            <span class="guide-badge">⑪ 자동충전 선택</span>
+            <button type="button" class="guide-shot" data-guide-src="guide/06-payment.png" data-guide-cap="⑪ 자동충전 선택" data-guide-alt="토스모바일 신청 11단계 자동충전 선택·가입신청 화면" aria-label="⑪ 자동충전 선택 화면 확대">
+              <img src="guide/06-payment.png" alt="토스모바일 신청 11단계 자동충전 선택·가입신청 화면" width="1280" height="630" loading="lazy" decoding="async">
+            </button>
           </figure>
           </div>
         </div>
@@ -2175,6 +2137,59 @@ html.viewer-open, html.viewer-open body { overflow: hidden; }
       </div>
     </section>
 
+
+    <!-- ============ 2-J. 운영 주체와 신뢰 정보 (v8 #3 · 자주 묻는 질문 아래) ============ -->
+    <section class="section" id="trust" aria-labelledby="trust-title">
+      <div class="card trust-card">
+        <div class="guide-head">
+          <h2 id="trust-title">운영 주체와 신뢰 정보</h2>
+          <p class="guide-sub">실제 사업자·오프라인 매장이 토스모바일 공식 신청서로 접수해요</p>
+        </div>
+
+        <div class="trust-grid">
+          <article class="trust-tile">
+            <span class="trust-tag">사업자·매장</span>
+            <h3>실제 오프라인 매장이 운영합니다</h3>
+            <p>대구 달성군 논공읍에서 휴대폰 매장 월드폰을 운영하는 에이치(H)무역이 접수해요. 신청서는 토스모바일 공식 가입신청서(에이치무역 LG U+ 망 가입신청서)로 연결돼요.</p>
+            <dl class="trust-dl">
+              <div><dt>상호</dt><dd>월드폰 (에이치(H)무역)</dd></div>
+              <div><dt>대표자</dt><dd>추성한</dd></div>
+              <div><dt>사업자등록번호</dt><dd>154-19-00920</dd></div>
+              <div><dt>통신판매업 신고번호</dt><dd>2023-대구달성-0990</dd></div>
+              <div><dt>사전승낙 판매점 번호</dt><dd>PRE0000178526</dd></div>
+              <div><dt>주소</dt><dd>대구광역시 달성군 논공읍 논공중앙로28길 17 (42985)</dd></div>
+              <div><dt>매장 영업시간</dt><dd>매일 10:00–20:00</dd></div>
+            </dl>
+          </article>
+
+          <article class="trust-tile">
+            <span class="trust-tag">공식 신청서</span>
+            <h3>안전한 공식 본인인증·신청서</h3>
+            <p>개인정보는 이 페이지가 아닌 토스모바일 공식 신청서(online.tossmobile.co.kr · ?lid=409)에서만 입력해요. 본인인증은 KG이니시스 KSSA 간편인증 8종(토스·KB국민·삼성패스·네이버·PASS·PAYCO·신한·카카오톡)을 본인 명의 인증서로만 사용하며, 내국인 비대면 개통 시 신분증 촬영·얼굴(안면)인증이 진행돼요.</p>
+          </article>
+
+          <article class="trust-tile">
+            <span class="trust-tag">배송·개통</span>
+            <h3>유심 배송부터 개통까지 안내해요</h3>
+            <p>신청서에 배송지 주소를 입력하면 유심을 택배로 받아요. 휴대폰 모델명·일련번호를 입력해 접수되면 확인 후 순차 개통되고, 유심 수령 완료만 알려 주시면 바로 개통을 진행해요.</p>
+            <p class="trust-mini">토스모바일 개통실 운영: 월~금 10:00–20:00 / 토·일·공휴일 10:00–19:00</p>
+          </article>
+
+          <article class="trust-tile">
+            <span class="trust-tag">개인정보</span>
+            <h3>이 페이지는 개인정보를 수집하지 않아요</h3>
+            <p>입력 폼 없음 · 이름/전화번호/인증정보 수집·저장 안 함. 익명 방문·유입 경로·버튼 클릭 통계 집계에 Google 애널리틱스(GA4)만 사용해요.</p>
+          </article>
+
+          <article class="trust-tile">
+            <span class="trust-tag">환불·충전</span>
+            <h3>충전·환불은 토스모바일 본사 정책 기준</h3>
+            <p>충전 후 14일 이내에는 충전금액만 환불(사용일수 차감 후 본인 명의 계좌)되고, 해지 시에는 환불되지 않아요. 만료일까지 재충전이 없으면 90일 이후 직권해지될 수 있고, 요금제 변경은 개통(변경) 30일 이후 가능해요.</p>
+            <p class="trust-mini">그 외 세부 조건은 신청 전 토스모바일 공식 안내 기준 확인이 필요해요.</p>
+          </article>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- ============ 5. FOOTNOTE ============ -->
@@ -2185,7 +2200,7 @@ html.viewer-open, html.viewer-open body { overflow: hidden; }
       <li>6개월 선납 175,000원은 383 마이LTE선불로켓 6개월분 일시납 · 정상 229,800원(월 38,300원×6) 대비 54,800원 절약</li>
       <li>그 외 정액형 6종은 1개월 기본료 기준 (1+1 혜택 없음) · 모든 금액 VAT 포함</li>
       <li>타 통신사 연체 있어도 가능</li>
-      <li>이 페이지는 개인정보를 수집·저장하지 않으며, 실제 신청·본인인증은 토스모바일 공식 신청서에서 진행됩니다.</li>
+      <li>이 페이지는 입력 폼이 없고 이름·전화번호·인증정보를 수집·저장하지 않으며, 익명 방문·유입 경로·버튼 클릭 통계 집계에만 Google 애널리틱스(GA4)를 사용합니다. 실제 신청·본인인증은 토스모바일 공식 신청서에서 진행됩니다.</li>
       <li>운영: 월드폰 (에이치(H)무역) · 대표자 추성한 · 사업자등록번호 154-19-00920 · 통신판매업 신고번호 2023-대구달성-0990 · 사전승낙 판매점 번호 PRE0000178526 · 대구광역시 달성군 논공읍 논공중앙로28길 17 · 매일 10:00–20:00</li>
     </ul>
   </footer>
@@ -2260,7 +2275,11 @@ html.viewer-open, html.viewer-open body { overflow: hidden; }
   });
 })();
 </script>
-<!-- ============ 7. 유입·성과 측정 (v8 #7 · privacy-safe) ============ -->
+<!-- ============ 7. 유입·성과 측정 (v8 #7 · privacy-safe · GA4 G-JQHS7HHMH6) ============ -->
+<script>
+/* GA4 측정 ID (전국 비대면 선불폰 랜딩 전용 속성 · worldpeople.kr 속성과 별개) */
+window.PREPAID_GA_ID = 'G-JQHS7HHMH6';
+</script>
 <script id="pa-analytics">
 /* ============================================================
    v8 마케팅 유입·성과 측정 (privacy-safe · 개인정보 전송 없음)
@@ -2270,8 +2289,8 @@ html.viewer-open, html.viewer-open body { overflow: hidden; }
      youtube / instagram / daangn / paid_ad / direct_other
    · 이벤트: page_view, plan_card_view, plan_card_click, apply_cta_click,
               quick_jump_click, faq_toggle, guide_view_open
-   · GA4 Measurement ID 는 window.PREPAID_GA_ID 에 설정하면 활성화돼요.
-     비어 있으면 외부 요청 0건이고 window.__prepaidEvents 메모리 버퍼에만 기록돼요.
+   · GA4 Measurement ID: G-JQHS7HHMH6 (window.PREPAID_GA_ID) — gtag.js 로드 ·
+     비식별 이벤트(page_view 등)만 전송해요. 이름·전화번호·인증정보는 전송하지 않아요.
    · 이 페이지는 입력 폼이 없고, 이름·전화번호·생년월일·인증정보 등
      개인정보를 읽거나 전송하지 않아요. 유입 경로·상품 ID·클릭 같은
      비식별 이벤트만 집계해요.
@@ -2371,7 +2390,7 @@ html.viewer-open, html.viewer-open body { overflow: hidden; }
     window.dataLayer = window.dataLayer || [];
     window.gtag = function () { window.dataLayer.push(arguments); };
     window.gtag('js', new Date());
-    window.gtag('config', gaId, { anonymize_ip: true, send_page_view: false });
+    window.gtag('config', gaId, { anonymize_ip: true, send_page_view: false, transport_type: 'beacon' });
   }
 
   function track(eventName, params) {
