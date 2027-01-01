@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://cc151012.github.io/prepaid-kr/sitemap.xml
